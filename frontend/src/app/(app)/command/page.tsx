@@ -2,7 +2,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  AlertTriangle, ArrowRight, Bot, Boxes, CheckCircle2, ChevronRight, Circle, ClipboardList, Code2, Database, FileText, Folder, FolderOpen,
+  AlertTriangle, ArrowLeft, ArrowRight, Bot, Boxes, CheckCircle2, ChevronRight, Circle, ClipboardList, Code2, Database, FileText, Folder, FolderOpen,
   Layers, Network, Play, Scale, Settings2, Sparkles, XCircle,
 } from "lucide-react";
 import dynamic from "next/dynamic";
@@ -198,6 +198,7 @@ export default function CommandCenter() {
       <div className="mx-auto mt-16 max-w-2xl">
         <Empty title="Your workspace is empty" action={
           <div className="flex flex-wrap justify-center gap-3">
+            <TransitionLink href="/" className="btn-ghost inline-flex items-center gap-2 rounded-full px-4 py-2 font-cond text-sm font-semibold"><ArrowLeft size={16} />Landing page</TransitionLink>
             <Button onClick={() => loadDemo.mutate()} disabled={loadDemo.isPending}>{loadDemo.isPending ? "Loading…" : "Load demo workspace"}</Button>
             <NewProjectButton />
           </div>}>
@@ -224,7 +225,7 @@ export default function CommandCenter() {
           <h1 className="font-serif text-[2.9rem] font-bold italic leading-[1.02] text-ivory">Repository Overview</h1>
           <p className="mt-2 max-w-[29rem] font-cond text-[1.22rem] leading-snug text-ivory/90">Map your codebase, generate tasks, evaluate agents, and trace their behaviour, all in one place.</p>
         </motion.div>
-        <motion.div className="relative z-20 xl:absolute xl:right-[2%] xl:top-[34px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: d(0.6) }}><div className="flex flex-wrap items-center gap-3"><NewProjectButton /><RepoPicker /></div></motion.div>
+        <motion.div className="relative z-20 xl:absolute xl:right-[2%] xl:top-[34px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: d(0.6) }}><div className="flex flex-wrap items-center gap-3"><TransitionLink href="/" className="btn-ghost inline-flex items-center gap-2 rounded-full px-4 py-2 font-cond text-sm font-semibold"><ArrowLeft size={16} />Landing page</TransitionLink><NewProjectButton /><RepoPicker /></div></motion.div>
 
         {/* globe */}
         <div className="relative mx-auto h-[400px] w-full max-w-[720px] md:h-[520px] xl:absolute xl:left-1/2 xl:-top-[40px] xl:h-[596px] xl:w-[720px] xl:-translate-x-1/2">

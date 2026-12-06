@@ -4,13 +4,13 @@ import { useEffect, useRef } from "react";
 
 /**
  * The golden light arcs from the reference, sweeping in from both sides behind the content.
- * GSAP drives one slow travelling highlight per arc and a gentle pointer parallax. Static under reduced motion.
+ * The landing page animates the arcs; application pages keep them static so they do not compete with interactive views.
  */
 export function AmbientCurves({ variant = "app" }: { variant?: "app" | "landing" }) {
   const root = useRef<SVGSVGElement>(null);
   useEffect(() => {
     const svg = root.current;
-    if (!svg || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!svg || variant === "app" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       gsap.utils.toArray<SVGPathElement>(".bc-arc-glint").forEach((p, i) => {
         const len = p.getTotalLength();
@@ -19,12 +19,8 @@ export function AmbientCurves({ variant = "app" }: { variant?: "app" | "landing"
       });
       gsap.to(".bc-arc-base", { opacity: 0.85, duration: 6, yoyo: true, repeat: -1, ease: "sine.inOut", stagger: 1.5 });
     }, svg);
-    const qx = gsap.quickTo(svg, "x", { duration: 1.6, ease: "power3.out" });
-    const qy = gsap.quickTo(svg, "y", { duration: 1.6, ease: "power3.out" });
-    const move = (e: PointerEvent) => { qx((e.clientX / window.innerWidth - 0.5) * -14); qy((e.clientY / window.innerHeight - 0.5) * -8); };
-    window.addEventListener("pointermove", move, { passive: true });
-    return () => { window.removeEventListener("pointermove", move); ctx.revert(); };
-  }, []);
+    return () => ctx.revert();
+  }, [variant]);
   const y = variant === "landing" ? 260 : 230;
   return (
     <svg ref={root} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-0 h-full w-full" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice">
@@ -45,7 +41,7 @@ export function AmbientCurves({ variant = "app" }: { variant?: "app" | "landing"
             <path d={d} fill="none" stroke={grad} strokeWidth="10" filter="url(#arcBlur)" opacity="0.55" className="bc-arc-base" />
             <path d={d} fill="none" stroke={grad} strokeWidth="1.6" opacity="0.9" />
             <path d={d2} fill="none" stroke={grad} strokeWidth="0.8" opacity="0.4" />
-            <path d={d} fill="none" stroke="#fff1c8" strokeWidth="2.2" strokeLinecap="round" opacity="0.85" className="bc-arc-glint" />
+            <path d={d} fill="none" stroke="#fff1c8" strokeWidth="2.2" strokeLinecap="round" opacity={variant === "app" ? "0.12" : "0.85"} className="bc-arc-glint" />
           </g>
         );
       })}

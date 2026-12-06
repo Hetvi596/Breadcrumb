@@ -33,7 +33,7 @@ export function useRefreshAfterAnalysis() {
 }
 
 export function useOverview(repoId: number | null | undefined, busy: boolean) {
-  return useQuery({ queryKey: ["overview", repoId], queryFn: () => api<Overview>(`/repos/${repoId}/overview`), enabled: !!repoId, refetchInterval: busy ? 3000 : 15000 });
+  return useQuery({ queryKey: ["overview", repoId], queryFn: () => api<Overview>(`/repos/${repoId}/overview`), enabled: !!repoId, refetchInterval: busy ? 3000 : false });
 }
 
 export function useTasks(repoId: number | null | undefined, busy = false) {

@@ -12,11 +12,6 @@ export function Panel({ children, className = "", as: As = "section", vt, style,
       {...rest}
       style={{ ...style, ...(vt ? { viewTransitionName: vt } : {}) }}
       className={`widget panel-glow ${className}`}
-      onPointerMove={(e: React.PointerEvent<HTMLElement>) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-      }}
     >
       {children}
     </As>

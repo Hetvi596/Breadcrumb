@@ -106,7 +106,7 @@ function Body({ skip }: { skip: boolean }) {
   const uniforms = useMemo(() => ({ uReveal: { value: 0 } }), []);
   const reveal = useReveal(0, 1.1, skip);
   useFrame(({ clock }) => { uniforms.uReveal.value = reveal(clock.elapsedTime); });
-  return <mesh renderOrder={0}><sphereGeometry args={[R, 96, 64]} /><shaderMaterial vertexShader={sphereVert} fragmentShader={sphereFrag} uniforms={uniforms} transparent /></mesh>;
+  return <mesh renderOrder={0}><sphereGeometry args={[R, 64, 48]} /><shaderMaterial vertexShader={sphereVert} fragmentShader={sphereFrag} uniforms={uniforms} transparent /></mesh>;
 }
 
 function GridLines({ skip }: { skip: boolean }) {
@@ -115,8 +115,8 @@ function GridLines({ skip }: { skip: boolean }) {
   const geo = useMemo(() => {
     const pts: number[] = [];
     const push = (a: THREE.Vector3, b: THREE.Vector3) => pts.push(a.x, a.y, a.z, b.x, b.y, b.z);
-    for (let lat = -75; lat <= 75; lat += 15) for (let lon = 0; lon < 360; lon += 4) push(onSphere(lon, lat, R * 1.002), onSphere(lon + 4, lat, R * 1.002));
-    for (let lon = 0; lon < 180; lon += 15) for (let lat = -90; lat < 270; lat += 4) push(onSphere(lon, lat, R * 1.002), onSphere(lon, lat + 4, R * 1.002));
+    for (let lat = -75; lat <= 75; lat += 15) for (let lon = 0; lon < 360; lon += 8) push(onSphere(lon, lat, R * 1.002), onSphere(lon + 8, lat, R * 1.002));
+    for (let lon = 0; lon < 180; lon += 15) for (let lat = -90; lat < 270; lat += 8) push(onSphere(lon, lat, R * 1.002), onSphere(lon, lat + 8, R * 1.002));
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
     return g;
@@ -135,7 +135,7 @@ function CodeSheet({ snippets, skip }: { snippets: Array<{ file: string; code: s
   const lat = THREE.MathUtils.degToRad(SHEET_LAT), start = Math.PI / 2 + THREE.MathUtils.degToRad(CODE_START_LON);
   return (
     <mesh renderOrder={2}>
-      <sphereGeometry args={[R * 1.006, 180, 90, start, Math.PI * 2, Math.PI / 2 - lat / 2, lat]} />
+      <sphereGeometry args={[R * 1.006, 96, 48, start, Math.PI * 2, Math.PI / 2 - lat / 2, lat]} />
       <shaderMaterial key={tex.uuid} vertexShader={codeVert} fragmentShader={codeFrag} uniforms={uniforms} transparent depthWrite={false} />
     </mesh>
   );
@@ -155,7 +155,7 @@ function Rim({ skip }: { skip: boolean }) {
   return (
     <Billboard>
       <mesh renderOrder={3}><planeGeometry args={[(R * 2) / k, (R * 2) / k]} /><shaderMaterial vertexShader={glowVert} fragmentShader={haloFrag} uniforms={halo} {...LIGHT} depthTest={false} /></mesh>
-      <mesh renderOrder={3}><ringGeometry args={[R * 0.993, R * 1.008, 180]} /><meshBasicMaterial ref={edge} color="#ffd98a" opacity={0} {...LIGHT_A} depthTest={false} /></mesh>
+      <mesh renderOrder={3}><ringGeometry args={[R * 0.993, R * 1.008, 96]} /><meshBasicMaterial ref={edge} color="#ffd98a" opacity={0} {...LIGHT_A} depthTest={false} /></mesh>
     </Billboard>
   );
 }
@@ -183,7 +183,7 @@ function BaseRings({ skip, still }: { skip: boolean; still: boolean }) {
     <group position={[0, -R * 0.93, 0]} rotation={[-Math.PI / 2 - 0.26, 0, 0]}>
       <mesh position={[0, 0, -0.01]} renderOrder={1}><planeGeometry args={[3.6, 3.6]} /><shaderMaterial vertexShader={glowVert} fragmentShader={poolFrag} uniforms={pool} {...LIGHT} /></mesh>
       {rings.map(([a, b], i) => (
-        <mesh key={i} renderOrder={1}><ringGeometry args={[a, b, 200]} />
+        <mesh key={i} renderOrder={1}><ringGeometry args={[a, b, 96]} />
           <meshBasicMaterial ref={(m) => { if (m) mats.current[i] = m; }} color={i % 2 ? "#ff9a1f" : "#ffc45a"} opacity={0} {...LIGHT_A} side={THREE.DoubleSide} /></mesh>
       ))}
     </group>
@@ -355,6 +355,26 @@ function Scene(props: UniverseProps & { skip: boolean; still: boolean; controls:
   );
 }
 
+/** Draw at most 30 frames per second, and only while the globe is on screen. */
+function RenderScheduler({ active }: { active: boolean }) {
+  const invalidate = useThree((state) => state.invalidate);
+  useEffect(() => {
+    if (!active) return;
+    let frame = 0;
+    let last = 0;
+    const tick = (now: number) => {
+      if (now - last >= 1000 / 30) {
+        last = now;
+        invalidate();
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [active, invalidate]);
+  return null;
+}
+
 export interface UniverseProps {
   checkpoints: Checkpoint[];
   snippets: Array<{ file: string; code: string }>;
@@ -374,7 +394,9 @@ function webglAvailable() {
 
 export default function CodebaseUniverse(props: UniverseProps) {
   const controls = useRef<OrbitControlsImpl | null>(null);
+  const container = useRef<HTMLDivElement>(null);
   const [hidden, setHidden] = useState(false);
+  const [visible, setVisible] = useState(true);
   const [gl, setGl] = useState<boolean | null>(null);
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
@@ -382,15 +404,23 @@ export default function CodebaseUniverse(props: UniverseProps) {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReduced(mq.matches);
     const onVis = () => setHidden(document.hidden);
+    onVis();
     document.addEventListener("visibilitychange", onVis);
     return () => document.removeEventListener("visibilitychange", onVis);
   }, []);
+  useEffect(() => {
+    if (!container.current || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.01 });
+    observer.observe(container.current);
+    return () => observer.disconnect();
+  }, [gl]);
   if (gl === null) return null;
   if (!gl) return <FlatUniverse {...props} />;
   return (
-    <div className="relative h-full w-full">
-      <Canvas resize={{ offsetSize: true }} camera={{ position: [0, 1.445, 7.505], fov: 40 }} dpr={[1, 1.75]} frameloop={hidden ? "never" : "always"} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+    <div ref={container} className="relative h-full w-full">
+      <Canvas resize={{ offsetSize: true }} camera={{ position: [0, 1.445, 7.505], fov: 40 }} dpr={[1, 1.25]} frameloop="demand" gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         aria-label="Interactive 3D map of the selected data path" role="img">
+        <RenderScheduler active={!hidden && visible && !reduced} />
         <Scene {...props} skip={!!props.skipIntro || reduced} still={reduced} controls={controls} />
       </Canvas>
       <button onClick={() => controls.current?.reset()} aria-label="Reset globe view"

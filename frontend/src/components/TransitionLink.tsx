@@ -31,11 +31,12 @@ type DocWithVT = Document & { startViewTransition?: (cb: () => Promise<void>) =>
 
 export function useTransitionNavigate() {
   const router = useRouter();
+  const path = usePathname();
   return (href: string, opts?: { kind?: "enter"; origin?: { x: number; y: number } }) => {
     skipActive?.();
     const doc = document as DocWithVT;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!doc.startViewTransition || reduce) { router.push(href); return; }
+    if (!doc.startViewTransition || reduce || ((path === "/command" || href === "/command") && opts?.kind !== "enter")) { router.push(href); return; }
     const html = document.documentElement;
     if (opts?.kind) html.dataset.vt = opts.kind;
     if (opts?.origin) { html.style.setProperty("--vt-x", `${opts.origin.x}px`); html.style.setProperty("--vt-y", `${opts.origin.y}px`); }
@@ -65,7 +66,7 @@ export function useTransitionNavigate() {
       stop = () => { stopped = true; t.skipTransition(); clean(); };
       skipActive = stop;
       // Cold routes can compile slowly. Navigation continues without the animation.
-      timer = setTimeout(stop, 400);
+      timer = setTimeout(stop, 250);
       void t.ready.catch(() => { release?.(); });
       // finally() creates another rejected promise; handle both outcomes instead.
       void t.finished.then(clean, clean);

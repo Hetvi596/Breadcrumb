@@ -51,18 +51,18 @@ export const SHEET_LAT = 116;
  * on both axes so glyphs keep their shape once wrapped onto the sphere.
  */
 export function makeCodeTexture(snippets: Array<{ file: string; code: string }>): THREE.CanvasTexture {
-  const ppd = 16;
+  const ppd = 10;
   const w = 360 * ppd, h = SHEET_LAT * ppd;
   const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext("2d")!;
-  const fontPx = 36;
-  const lineH = 68;
+  const fontPx = 23;
+  const lineH = 43;
   const sources = snippets.length ? snippets : [{ file: "", code: "# connect a repository to see its source here" }];
   ctx.textBaseline = "top";
   ctx.shadowColor = "rgba(255, 176, 70, 0.55)";
-  ctx.shadowBlur = 10;
+  ctx.shadowBlur = 6;
   // Five even columns, two files each, so every side of the globe has code on it.
   const colW = w / COLUMNS, maxChars = Math.floor((colW - 36) / (fontPx * 0.6));
   for (let c = 0; c < COLUMNS; c++) {

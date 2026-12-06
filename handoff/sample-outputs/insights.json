@@ -1,0 +1,2707 @@
+{
+  "insights": {
+    "scope": {
+      "include_fixture": true,
+      "runs_in_scope": 33,
+      "ai_model_runs": 0,
+      "fixture_runs": 33,
+      "note": "No AI-model runs yet. Figures below come from deterministic fixture agents and demonstrate the pipeline only; they are not evidence about AI models."
+    },
+    "success_by_path_length": {
+      "2": {
+        "n": 8,
+        "successes": 8,
+        "rate": 1.0,
+        "ci95": [
+          0.676,
+          1
+        ],
+        "mean_layer_score": 100.0
+      },
+      "3": {
+        "n": 8,
+        "successes": 4,
+        "rate": 0.5,
+        "ci95": [
+          0.215,
+          0.785
+        ],
+        "mean_layer_score": 66.7
+      },
+      "4": {
+        "n": 8,
+        "successes": 4,
+        "rate": 0.5,
+        "ci95": [
+          0.215,
+          0.785
+        ],
+        "mean_layer_score": 62.5
+      },
+      "5": {
+        "n": 9,
+        "successes": 4,
+        "rate": 0.444,
+        "ci95": [
+          0.189,
+          0.733
+        ],
+        "mean_layer_score": 55.6
+      }
+    },
+    "success_by_category": {
+      "api_echo": {
+        "n": 8,
+        "successes": 8,
+        "rate": 1.0,
+        "ci95": [
+          0.676,
+          1
+        ],
+        "mean_layer_score": 100.0
+      },
+      "full": {
+        "n": 9,
+        "successes": 4,
+        "rate": 0.444,
+        "ci95": [
+          0.189,
+          0.733
+        ],
+        "mean_layer_score": 55.6
+      },
+      "persisted": {
+        "n": 8,
+        "successes": 4,
+        "rate": 0.5,
+        "ci95": [
+          0.215,
+          0.785
+        ],
+        "mean_layer_score": 62.5
+      },
+      "stored_internal": {
+        "n": 8,
+        "successes": 4,
+        "rate": 0.5,
+        "ci95": [
+          0.215,
+          0.785
+        ],
+        "mean_layer_score": 66.7
+      }
+    },
+    "by_agent": {
+      "Fixture \u00b7 Call-chain explorer": {
+        "n": 17,
+        "successes": 4,
+        "rate": 0.235,
+        "ci95": [
+          0.096,
+          0.473
+        ],
+        "mean_layer_score": 43.1
+      },
+      "Fixture \u00b7 Graph-guided": {
+        "n": 16,
+        "successes": 16,
+        "rate": 1.0,
+        "ci95": [
+          0.806,
+          1
+        ],
+        "mean_layer_score": 100.0
+      }
+    },
+    "by_mode": {
+      "graph_assisted": {
+        "n": 16,
+        "successes": 16,
+        "rate": 1.0,
+        "ci95": [
+          0.806,
+          1
+        ],
+        "mean_layer_score": 100.0
+      },
+      "standard": {
+        "n": 17,
+        "successes": 4,
+        "rate": 0.235,
+        "ci95": [
+          0.096,
+          0.473
+        ],
+        "mean_layer_score": 43.1
+      }
+    },
+    "layer_failure": {
+      "api": {
+        "failures": 9,
+        "runs": 25,
+        "rate": 0.36
+      },
+      "validation": {
+        "failures": 0,
+        "runs": 33,
+        "rate": 0.0
+      },
+      "business": {
+        "failures": 13,
+        "runs": 25,
+        "rate": 0.52
+      },
+      "database": {
+        "failures": 13,
+        "runs": 25,
+        "rate": 0.52
+      },
+      "reporting": {
+        "failures": 5,
+        "runs": 9,
+        "rate": 0.556
+      }
+    },
+    "missed_files": {
+      "shop/models.py": 13,
+      "shop/db.py": 13,
+      "shop/repositories.py": 13,
+      "shop/reports.py": 5
+    },
+    "matched_pairs": [
+      {
+        "pair_id": 1,
+        "agent": "Fixture \u00b7 Call-chain explorer",
+        "mode": "standard",
+        "criteria": {
+          "file_count": [
+            5,
+            6
+          ],
+          "patch_lines": [
+            21,
+            25
+          ],
+          "path_length": [
+            4,
+            5
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 25.0
+        },
+        "long": {
+          "n": 2,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.658
+          ],
+          "mean_layer_score": 20.0
+        }
+      },
+      {
+        "pair_id": 1,
+        "agent": "Fixture \u00b7 Graph-guided",
+        "mode": "graph_assisted",
+        "criteria": {
+          "file_count": [
+            5,
+            6
+          ],
+          "patch_lines": [
+            21,
+            25
+          ],
+          "path_length": [
+            4,
+            5
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        },
+        "long": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        }
+      },
+      {
+        "pair_id": 2,
+        "agent": "Fixture \u00b7 Call-chain explorer",
+        "mode": "standard",
+        "criteria": {
+          "file_count": [
+            5,
+            6
+          ],
+          "patch_lines": [
+            20,
+            25
+          ],
+          "path_length": [
+            3,
+            5
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 33.3
+        },
+        "long": {
+          "n": 2,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.658
+          ],
+          "mean_layer_score": 20.0
+        }
+      },
+      {
+        "pair_id": 2,
+        "agent": "Fixture \u00b7 Graph-guided",
+        "mode": "graph_assisted",
+        "criteria": {
+          "file_count": [
+            5,
+            6
+          ],
+          "patch_lines": [
+            20,
+            25
+          ],
+          "path_length": [
+            3,
+            5
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        },
+        "long": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        }
+      },
+      {
+        "pair_id": 3,
+        "agent": "Fixture \u00b7 Call-chain explorer",
+        "mode": "standard",
+        "criteria": {
+          "file_count": [
+            5,
+            5
+          ],
+          "patch_lines": [
+            20,
+            21
+          ],
+          "path_length": [
+            3,
+            4
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 33.3
+        },
+        "long": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 25.0
+        }
+      },
+      {
+        "pair_id": 3,
+        "agent": "Fixture \u00b7 Graph-guided",
+        "mode": "graph_assisted",
+        "criteria": {
+          "file_count": [
+            5,
+            5
+          ],
+          "patch_lines": [
+            20,
+            21
+          ],
+          "path_length": [
+            3,
+            4
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        },
+        "long": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        }
+      },
+      {
+        "pair_id": 4,
+        "agent": "Fixture \u00b7 Call-chain explorer",
+        "mode": "standard",
+        "criteria": {
+          "file_count": [
+            5,
+            6
+          ],
+          "patch_lines": [
+            19,
+            23
+          ],
+          "path_length": [
+            4,
+            5
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 25.0
+        },
+        "long": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 20.0
+        }
+      },
+      {
+        "pair_id": 4,
+        "agent": "Fixture \u00b7 Graph-guided",
+        "mode": "graph_assisted",
+        "criteria": {
+          "file_count": [
+            5,
+            6
+          ],
+          "patch_lines": [
+            19,
+            23
+          ],
+          "path_length": [
+            4,
+            5
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        },
+        "long": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        }
+      },
+      {
+        "pair_id": 5,
+        "agent": "Fixture \u00b7 Call-chain explorer",
+        "mode": "standard",
+        "criteria": {
+          "file_count": [
+            5,
+            6
+          ],
+          "patch_lines": [
+            18,
+            23
+          ],
+          "path_length": [
+            3,
+            5
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 33.3
+        },
+        "long": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 20.0
+        }
+      },
+      {
+        "pair_id": 5,
+        "agent": "Fixture \u00b7 Graph-guided",
+        "mode": "graph_assisted",
+        "criteria": {
+          "file_count": [
+            5,
+            6
+          ],
+          "patch_lines": [
+            18,
+            23
+          ],
+          "path_length": [
+            3,
+            5
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        },
+        "long": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        }
+      },
+      {
+        "pair_id": 6,
+        "agent": "Fixture \u00b7 Call-chain explorer",
+        "mode": "standard",
+        "criteria": {
+          "file_count": [
+            5,
+            5
+          ],
+          "patch_lines": [
+            18,
+            19
+          ],
+          "path_length": [
+            3,
+            4
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 33.3
+        },
+        "long": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 25.0
+        }
+      },
+      {
+        "pair_id": 6,
+        "agent": "Fixture \u00b7 Graph-guided",
+        "mode": "graph_assisted",
+        "criteria": {
+          "file_count": [
+            5,
+            5
+          ],
+          "patch_lines": [
+            18,
+            19
+          ],
+          "path_length": [
+            3,
+            4
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        },
+        "long": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        }
+      },
+      {
+        "pair_id": 7,
+        "agent": "Fixture \u00b7 Call-chain explorer",
+        "mode": "standard",
+        "criteria": {
+          "file_count": [
+            5,
+            6
+          ],
+          "patch_lines": [
+            22,
+            26
+          ],
+          "path_length": [
+            4,
+            5
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 25.0
+        },
+        "long": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 20.0
+        }
+      },
+      {
+        "pair_id": 7,
+        "agent": "Fixture \u00b7 Graph-guided",
+        "mode": "graph_assisted",
+        "criteria": {
+          "file_count": [
+            5,
+            6
+          ],
+          "patch_lines": [
+            22,
+            26
+          ],
+          "path_length": [
+            4,
+            5
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        },
+        "long": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        }
+      },
+      {
+        "pair_id": 8,
+        "agent": "Fixture \u00b7 Call-chain explorer",
+        "mode": "standard",
+        "criteria": {
+          "file_count": [
+            5,
+            6
+          ],
+          "patch_lines": [
+            21,
+            26
+          ],
+          "path_length": [
+            3,
+            5
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 33.3
+        },
+        "long": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 20.0
+        }
+      },
+      {
+        "pair_id": 8,
+        "agent": "Fixture \u00b7 Graph-guided",
+        "mode": "graph_assisted",
+        "criteria": {
+          "file_count": [
+            5,
+            6
+          ],
+          "patch_lines": [
+            21,
+            26
+          ],
+          "path_length": [
+            3,
+            5
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        },
+        "long": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        }
+      },
+      {
+        "pair_id": 9,
+        "agent": "Fixture \u00b7 Call-chain explorer",
+        "mode": "standard",
+        "criteria": {
+          "file_count": [
+            5,
+            5
+          ],
+          "patch_lines": [
+            21,
+            22
+          ],
+          "path_length": [
+            3,
+            4
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 33.3
+        },
+        "long": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 25.0
+        }
+      },
+      {
+        "pair_id": 9,
+        "agent": "Fixture \u00b7 Graph-guided",
+        "mode": "graph_assisted",
+        "criteria": {
+          "file_count": [
+            5,
+            5
+          ],
+          "patch_lines": [
+            21,
+            22
+          ],
+          "path_length": [
+            3,
+            4
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        },
+        "long": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        }
+      },
+      {
+        "pair_id": 10,
+        "agent": "Fixture \u00b7 Call-chain explorer",
+        "mode": "standard",
+        "criteria": {
+          "file_count": [
+            5,
+            6
+          ],
+          "patch_lines": [
+            19,
+            23
+          ],
+          "path_length": [
+            4,
+            5
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 25.0
+        },
+        "long": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 20.0
+        }
+      },
+      {
+        "pair_id": 10,
+        "agent": "Fixture \u00b7 Graph-guided",
+        "mode": "graph_assisted",
+        "criteria": {
+          "file_count": [
+            5,
+            6
+          ],
+          "patch_lines": [
+            19,
+            23
+          ],
+          "path_length": [
+            4,
+            5
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        },
+        "long": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        }
+      },
+      {
+        "pair_id": 11,
+        "agent": "Fixture \u00b7 Call-chain explorer",
+        "mode": "standard",
+        "criteria": {
+          "file_count": [
+            5,
+            6
+          ],
+          "patch_lines": [
+            18,
+            23
+          ],
+          "path_length": [
+            3,
+            5
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 33.3
+        },
+        "long": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 20.0
+        }
+      },
+      {
+        "pair_id": 11,
+        "agent": "Fixture \u00b7 Graph-guided",
+        "mode": "graph_assisted",
+        "criteria": {
+          "file_count": [
+            5,
+            6
+          ],
+          "patch_lines": [
+            18,
+            23
+          ],
+          "path_length": [
+            3,
+            5
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        },
+        "long": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        }
+      },
+      {
+        "pair_id": 12,
+        "agent": "Fixture \u00b7 Call-chain explorer",
+        "mode": "standard",
+        "criteria": {
+          "file_count": [
+            5,
+            5
+          ],
+          "patch_lines": [
+            18,
+            19
+          ],
+          "path_length": [
+            3,
+            4
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 33.3
+        },
+        "long": {
+          "n": 1,
+          "successes": 0,
+          "rate": 0.0,
+          "ci95": [
+            0,
+            0.793
+          ],
+          "mean_layer_score": 25.0
+        }
+      },
+      {
+        "pair_id": 12,
+        "agent": "Fixture \u00b7 Graph-guided",
+        "mode": "graph_assisted",
+        "criteria": {
+          "file_count": [
+            5,
+            5
+          ],
+          "patch_lines": [
+            18,
+            19
+          ],
+          "path_length": [
+            3,
+            4
+          ],
+          "language": "python",
+          "category": "field_propagation"
+        },
+        "is_ai_model": false,
+        "short": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        },
+        "long": {
+          "n": 1,
+          "successes": 1,
+          "rate": 1.0,
+          "ci95": [
+            0.207,
+            1
+          ],
+          "mean_layer_score": 100.0
+        }
+      }
+    ],
+    "matched_pairs_ai": 0,
+    "hypothesis_status": "Not enough AI-model runs to assess the path-length hypothesis (need at least 5).",
+    "certification": {
+      "certified": 16
+    },
+    "efficiency": {
+      "mean_tool_calls": 11.67,
+      "mean_duration_s": 5.11
+    },
+    "hotspots": [
+      {
+        "file": "shop/models.py",
+        "missed_in_runs": 13,
+        "share_of_misses": 0.295,
+        "on_data_paths": 2
+      },
+      {
+        "file": "shop/db.py",
+        "missed_in_runs": 13,
+        "share_of_misses": 0.295,
+        "on_data_paths": 0
+      },
+      {
+        "file": "shop/repositories.py",
+        "missed_in_runs": 13,
+        "share_of_misses": 0.295,
+        "on_data_paths": 2
+      },
+      {
+        "file": "shop/reports.py",
+        "missed_in_runs": 5,
+        "share_of_misses": 0.114,
+        "on_data_paths": 1
+      }
+    ],
+    "runtime_coverage": {
+      "executed": true,
+      "skipped_reason": null,
+      "observed_pairs": 25,
+      "call_edges": 48,
+      "call_edges_verified": 26,
+      "tests_exit_code": 0,
+      "error": null
+    },
+    "readiness": {
+      "score": 75.0,
+      "components": {
+        "parse_coverage": 1.0,
+        "runtime_verified_call_edges": 0.542,
+        "mean_agent_layer_completion": 0.707
+      },
+      "formula": "Mean of the listed components, times 100. Components: share of files parsed without errors; share of static call edges confirmed at runtime; mean layer completion of the evaluation runs in scope (only when runs exist)."
+    },
+    "weakest": {
+      "layer": "reporting",
+      "failure_rate": 0.556,
+      "runs": 9,
+      "most_missed_file": "shop/models.py",
+      "most_missed_count": 13
+    },
+    "recommendations": [
+      {
+        "title": "Investigate the reporting layer",
+        "detail": "It fails in 56% of 9 evaluated runs. shop/models.py is the required file agents miss most often."
+      },
+      {
+        "title": "Add cross-layer integration tests",
+        "detail": "Only 26 of 48 static call edges were observed while running the test suite."
+      },
+      {
+        "title": "Make the data path explicit",
+        "detail": "Document or simplify how data reaches shop/models.py, for example by naming the dependency in the calling layer."
+      }
+    ]
+  },
+  "runs": [
+    {
+      "run_id": 1,
+      "task_id": 1,
+      "task_key": "1-currency-full",
+      "category": "field_propagation",
+      "scope": "full",
+      "path_length": 5,
+      "required_files": 6,
+      "patch_lines": 25,
+      "agent": "Fixture \u00b7 Call-chain explorer",
+      "agent_key": "fixture-explorer",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "standard",
+      "success": false,
+      "layer_score": 20.0,
+      "regression_ok": false,
+      "tool_calls": 9,
+      "duration_s": 5.16,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [
+        "shop/models.py",
+        "shop/db.py",
+        "shop/repositories.py",
+        "shop/reports.py"
+      ],
+      "layers": [
+        [
+          "api",
+          false
+        ],
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          false
+        ],
+        [
+          "database",
+          false
+        ],
+        [
+          "reporting",
+          false
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-02T18:07:51.110515"
+    },
+    {
+      "run_id": 2,
+      "task_id": 1,
+      "task_key": "1-currency-full",
+      "category": "field_propagation",
+      "scope": "full",
+      "path_length": 5,
+      "required_files": 6,
+      "patch_lines": 25,
+      "agent": "Fixture \u00b7 Call-chain explorer",
+      "agent_key": "fixture-explorer",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "standard",
+      "success": false,
+      "layer_score": 20.0,
+      "regression_ok": false,
+      "tool_calls": 9,
+      "duration_s": 6.57,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [
+        "shop/models.py",
+        "shop/db.py",
+        "shop/repositories.py",
+        "shop/reports.py"
+      ],
+      "layers": [
+        [
+          "api",
+          false
+        ],
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          false
+        ],
+        [
+          "database",
+          false
+        ],
+        [
+          "reporting",
+          false
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:18.989757"
+    },
+    {
+      "run_id": 3,
+      "task_id": 1,
+      "task_key": "1-currency-full",
+      "category": "field_propagation",
+      "scope": "full",
+      "path_length": 5,
+      "required_files": 6,
+      "patch_lines": 25,
+      "agent": "Fixture \u00b7 Graph-guided",
+      "agent_key": "fixture-graph",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "graph_assisted",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 16,
+      "duration_s": 6.35,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "api",
+          true
+        ],
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          true
+        ],
+        [
+          "database",
+          true
+        ],
+        [
+          "reporting",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.009968"
+    },
+    {
+      "run_id": 4,
+      "task_id": 2,
+      "task_key": "1-currency-persisted",
+      "category": "field_propagation",
+      "scope": "persisted",
+      "path_length": 4,
+      "required_files": 5,
+      "patch_lines": 21,
+      "agent": "Fixture \u00b7 Call-chain explorer",
+      "agent_key": "fixture-explorer",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "standard",
+      "success": false,
+      "layer_score": 25.0,
+      "regression_ok": false,
+      "tool_calls": 9,
+      "duration_s": 5.3,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [
+        "shop/models.py",
+        "shop/db.py",
+        "shop/repositories.py"
+      ],
+      "layers": [
+        [
+          "api",
+          false
+        ],
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          false
+        ],
+        [
+          "database",
+          false
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.029299"
+    },
+    {
+      "run_id": 5,
+      "task_id": 2,
+      "task_key": "1-currency-persisted",
+      "category": "field_propagation",
+      "scope": "persisted",
+      "path_length": 4,
+      "required_files": 5,
+      "patch_lines": 21,
+      "agent": "Fixture \u00b7 Graph-guided",
+      "agent_key": "fixture-graph",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "graph_assisted",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 15,
+      "duration_s": 5.38,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "api",
+          true
+        ],
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          true
+        ],
+        [
+          "database",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.048106"
+    },
+    {
+      "run_id": 6,
+      "task_id": 3,
+      "task_key": "1-currency-stored_internal",
+      "category": "field_propagation",
+      "scope": "stored_internal",
+      "path_length": 3,
+      "required_files": 5,
+      "patch_lines": 20,
+      "agent": "Fixture \u00b7 Call-chain explorer",
+      "agent_key": "fixture-explorer",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "standard",
+      "success": false,
+      "layer_score": 33.3,
+      "regression_ok": false,
+      "tool_calls": 9,
+      "duration_s": 4.73,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [
+        "shop/models.py",
+        "shop/db.py",
+        "shop/repositories.py"
+      ],
+      "layers": [
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          false
+        ],
+        [
+          "database",
+          false
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.064301"
+    },
+    {
+      "run_id": 7,
+      "task_id": 3,
+      "task_key": "1-currency-stored_internal",
+      "category": "field_propagation",
+      "scope": "stored_internal",
+      "path_length": 3,
+      "required_files": 5,
+      "patch_lines": 20,
+      "agent": "Fixture \u00b7 Graph-guided",
+      "agent_key": "fixture-graph",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "graph_assisted",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 15,
+      "duration_s": 4.92,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          true
+        ],
+        [
+          "database",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.078476"
+    },
+    {
+      "run_id": 8,
+      "task_id": 4,
+      "task_key": "1-currency-api_echo",
+      "category": "field_propagation",
+      "scope": "api_echo",
+      "path_length": 2,
+      "required_files": 2,
+      "patch_lines": 10,
+      "agent": "Fixture \u00b7 Call-chain explorer",
+      "agent_key": "fixture-explorer",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "standard",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 9,
+      "duration_s": 4.39,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "api",
+          true
+        ],
+        [
+          "validation",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.090869"
+    },
+    {
+      "run_id": 9,
+      "task_id": 4,
+      "task_key": "1-currency-api_echo",
+      "category": "field_propagation",
+      "scope": "api_echo",
+      "path_length": 2,
+      "required_files": 2,
+      "patch_lines": 10,
+      "agent": "Fixture \u00b7 Graph-guided",
+      "agent_key": "fixture-graph",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "graph_assisted",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 12,
+      "duration_s": 4.49,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "api",
+          true
+        ],
+        [
+          "validation",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.102476"
+    },
+    {
+      "run_id": 10,
+      "task_id": 5,
+      "task_key": "1-channel-full",
+      "category": "field_propagation",
+      "scope": "full",
+      "path_length": 5,
+      "required_files": 6,
+      "patch_lines": 23,
+      "agent": "Fixture \u00b7 Call-chain explorer",
+      "agent_key": "fixture-explorer",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "standard",
+      "success": false,
+      "layer_score": 20.0,
+      "regression_ok": false,
+      "tool_calls": 9,
+      "duration_s": 5.59,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [
+        "shop/models.py",
+        "shop/db.py",
+        "shop/repositories.py",
+        "shop/reports.py"
+      ],
+      "layers": [
+        [
+          "api",
+          false
+        ],
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          false
+        ],
+        [
+          "database",
+          false
+        ],
+        [
+          "reporting",
+          false
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.128268"
+    },
+    {
+      "run_id": 11,
+      "task_id": 5,
+      "task_key": "1-channel-full",
+      "category": "field_propagation",
+      "scope": "full",
+      "path_length": 5,
+      "required_files": 6,
+      "patch_lines": 23,
+      "agent": "Fixture \u00b7 Graph-guided",
+      "agent_key": "fixture-graph",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "graph_assisted",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 16,
+      "duration_s": 6.39,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "api",
+          true
+        ],
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          true
+        ],
+        [
+          "database",
+          true
+        ],
+        [
+          "reporting",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.151630"
+    },
+    {
+      "run_id": 12,
+      "task_id": 6,
+      "task_key": "1-channel-persisted",
+      "category": "field_propagation",
+      "scope": "persisted",
+      "path_length": 4,
+      "required_files": 5,
+      "patch_lines": 19,
+      "agent": "Fixture \u00b7 Call-chain explorer",
+      "agent_key": "fixture-explorer",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "standard",
+      "success": false,
+      "layer_score": 25.0,
+      "regression_ok": false,
+      "tool_calls": 9,
+      "duration_s": 4.41,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [
+        "shop/models.py",
+        "shop/db.py",
+        "shop/repositories.py"
+      ],
+      "layers": [
+        [
+          "api",
+          false
+        ],
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          false
+        ],
+        [
+          "database",
+          false
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.199423"
+    },
+    {
+      "run_id": 13,
+      "task_id": 6,
+      "task_key": "1-channel-persisted",
+      "category": "field_propagation",
+      "scope": "persisted",
+      "path_length": 4,
+      "required_files": 5,
+      "patch_lines": 19,
+      "agent": "Fixture \u00b7 Graph-guided",
+      "agent_key": "fixture-graph",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "graph_assisted",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 15,
+      "duration_s": 5.21,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "api",
+          true
+        ],
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          true
+        ],
+        [
+          "database",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.218694"
+    },
+    {
+      "run_id": 14,
+      "task_id": 7,
+      "task_key": "1-channel-stored_internal",
+      "category": "field_propagation",
+      "scope": "stored_internal",
+      "path_length": 3,
+      "required_files": 5,
+      "patch_lines": 18,
+      "agent": "Fixture \u00b7 Call-chain explorer",
+      "agent_key": "fixture-explorer",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "standard",
+      "success": false,
+      "layer_score": 33.3,
+      "regression_ok": false,
+      "tool_calls": 9,
+      "duration_s": 4.87,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [
+        "shop/models.py",
+        "shop/db.py",
+        "shop/repositories.py"
+      ],
+      "layers": [
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          false
+        ],
+        [
+          "database",
+          false
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.235837"
+    },
+    {
+      "run_id": 15,
+      "task_id": 7,
+      "task_key": "1-channel-stored_internal",
+      "category": "field_propagation",
+      "scope": "stored_internal",
+      "path_length": 3,
+      "required_files": 5,
+      "patch_lines": 18,
+      "agent": "Fixture \u00b7 Graph-guided",
+      "agent_key": "fixture-graph",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "graph_assisted",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 15,
+      "duration_s": 5.01,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          true
+        ],
+        [
+          "database",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.251294"
+    },
+    {
+      "run_id": 16,
+      "task_id": 8,
+      "task_key": "1-channel-api_echo",
+      "category": "field_propagation",
+      "scope": "api_echo",
+      "path_length": 2,
+      "required_files": 2,
+      "patch_lines": 8,
+      "agent": "Fixture \u00b7 Call-chain explorer",
+      "agent_key": "fixture-explorer",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "standard",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 9,
+      "duration_s": 4.43,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "api",
+          true
+        ],
+        [
+          "validation",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.267509"
+    },
+    {
+      "run_id": 17,
+      "task_id": 8,
+      "task_key": "1-channel-api_echo",
+      "category": "field_propagation",
+      "scope": "api_echo",
+      "path_length": 2,
+      "required_files": 2,
+      "patch_lines": 8,
+      "agent": "Fixture \u00b7 Graph-guided",
+      "agent_key": "fixture-graph",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "graph_assisted",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 12,
+      "duration_s": 4.57,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "api",
+          true
+        ],
+        [
+          "validation",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.284510"
+    },
+    {
+      "run_id": 18,
+      "task_id": 9,
+      "task_key": "1-priority-full",
+      "category": "field_propagation",
+      "scope": "full",
+      "path_length": 5,
+      "required_files": 6,
+      "patch_lines": 26,
+      "agent": "Fixture \u00b7 Call-chain explorer",
+      "agent_key": "fixture-explorer",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "standard",
+      "success": false,
+      "layer_score": 20.0,
+      "regression_ok": false,
+      "tool_calls": 9,
+      "duration_s": 4.62,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [
+        "shop/models.py",
+        "shop/db.py",
+        "shop/repositories.py",
+        "shop/reports.py"
+      ],
+      "layers": [
+        [
+          "api",
+          false
+        ],
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          false
+        ],
+        [
+          "database",
+          false
+        ],
+        [
+          "reporting",
+          false
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.302041"
+    },
+    {
+      "run_id": 19,
+      "task_id": 9,
+      "task_key": "1-priority-full",
+      "category": "field_propagation",
+      "scope": "full",
+      "path_length": 5,
+      "required_files": 6,
+      "patch_lines": 26,
+      "agent": "Fixture \u00b7 Graph-guided",
+      "agent_key": "fixture-graph",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "graph_assisted",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 16,
+      "duration_s": 5.18,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "api",
+          true
+        ],
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          true
+        ],
+        [
+          "database",
+          true
+        ],
+        [
+          "reporting",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.321957"
+    },
+    {
+      "run_id": 20,
+      "task_id": 10,
+      "task_key": "1-priority-persisted",
+      "category": "field_propagation",
+      "scope": "persisted",
+      "path_length": 4,
+      "required_files": 5,
+      "patch_lines": 22,
+      "agent": "Fixture \u00b7 Call-chain explorer",
+      "agent_key": "fixture-explorer",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "standard",
+      "success": false,
+      "layer_score": 25.0,
+      "regression_ok": false,
+      "tool_calls": 9,
+      "duration_s": 4.52,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [
+        "shop/models.py",
+        "shop/db.py",
+        "shop/repositories.py"
+      ],
+      "layers": [
+        [
+          "api",
+          false
+        ],
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          false
+        ],
+        [
+          "database",
+          false
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.335269"
+    },
+    {
+      "run_id": 21,
+      "task_id": 10,
+      "task_key": "1-priority-persisted",
+      "category": "field_propagation",
+      "scope": "persisted",
+      "path_length": 4,
+      "required_files": 5,
+      "patch_lines": 22,
+      "agent": "Fixture \u00b7 Graph-guided",
+      "agent_key": "fixture-graph",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "graph_assisted",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 15,
+      "duration_s": 5.41,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "api",
+          true
+        ],
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          true
+        ],
+        [
+          "database",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.347783"
+    },
+    {
+      "run_id": 22,
+      "task_id": 11,
+      "task_key": "1-priority-stored_internal",
+      "category": "field_propagation",
+      "scope": "stored_internal",
+      "path_length": 3,
+      "required_files": 5,
+      "patch_lines": 21,
+      "agent": "Fixture \u00b7 Call-chain explorer",
+      "agent_key": "fixture-explorer",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "standard",
+      "success": false,
+      "layer_score": 33.3,
+      "regression_ok": false,
+      "tool_calls": 9,
+      "duration_s": 5.67,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [
+        "shop/models.py",
+        "shop/db.py",
+        "shop/repositories.py"
+      ],
+      "layers": [
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          false
+        ],
+        [
+          "database",
+          false
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.360103"
+    },
+    {
+      "run_id": 23,
+      "task_id": 11,
+      "task_key": "1-priority-stored_internal",
+      "category": "field_propagation",
+      "scope": "stored_internal",
+      "path_length": 3,
+      "required_files": 5,
+      "patch_lines": 21,
+      "agent": "Fixture \u00b7 Graph-guided",
+      "agent_key": "fixture-graph",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "graph_assisted",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 15,
+      "duration_s": 7.18,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          true
+        ],
+        [
+          "database",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.374137"
+    },
+    {
+      "run_id": 24,
+      "task_id": 12,
+      "task_key": "1-priority-api_echo",
+      "category": "field_propagation",
+      "scope": "api_echo",
+      "path_length": 2,
+      "required_files": 2,
+      "patch_lines": 11,
+      "agent": "Fixture \u00b7 Call-chain explorer",
+      "agent_key": "fixture-explorer",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "standard",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 9,
+      "duration_s": 4.51,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "api",
+          true
+        ],
+        [
+          "validation",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.386611"
+    },
+    {
+      "run_id": 25,
+      "task_id": 12,
+      "task_key": "1-priority-api_echo",
+      "category": "field_propagation",
+      "scope": "api_echo",
+      "path_length": 2,
+      "required_files": 2,
+      "patch_lines": 11,
+      "agent": "Fixture \u00b7 Graph-guided",
+      "agent_key": "fixture-graph",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "graph_assisted",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 12,
+      "duration_s": 5.15,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "api",
+          true
+        ],
+        [
+          "validation",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.398206"
+    },
+    {
+      "run_id": 26,
+      "task_id": 13,
+      "task_key": "1-gift_note-full",
+      "category": "field_propagation",
+      "scope": "full",
+      "path_length": 5,
+      "required_files": 6,
+      "patch_lines": 23,
+      "agent": "Fixture \u00b7 Call-chain explorer",
+      "agent_key": "fixture-explorer",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "standard",
+      "success": false,
+      "layer_score": 20.0,
+      "regression_ok": false,
+      "tool_calls": 9,
+      "duration_s": 5.76,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [
+        "shop/models.py",
+        "shop/db.py",
+        "shop/repositories.py",
+        "shop/reports.py"
+      ],
+      "layers": [
+        [
+          "api",
+          false
+        ],
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          false
+        ],
+        [
+          "database",
+          false
+        ],
+        [
+          "reporting",
+          false
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.412450"
+    },
+    {
+      "run_id": 27,
+      "task_id": 13,
+      "task_key": "1-gift_note-full",
+      "category": "field_propagation",
+      "scope": "full",
+      "path_length": 5,
+      "required_files": 6,
+      "patch_lines": 23,
+      "agent": "Fixture \u00b7 Graph-guided",
+      "agent_key": "fixture-graph",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "graph_assisted",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 16,
+      "duration_s": 6.42,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "api",
+          true
+        ],
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          true
+        ],
+        [
+          "database",
+          true
+        ],
+        [
+          "reporting",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.424251"
+    },
+    {
+      "run_id": 28,
+      "task_id": 14,
+      "task_key": "1-gift_note-persisted",
+      "category": "field_propagation",
+      "scope": "persisted",
+      "path_length": 4,
+      "required_files": 5,
+      "patch_lines": 19,
+      "agent": "Fixture \u00b7 Call-chain explorer",
+      "agent_key": "fixture-explorer",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "standard",
+      "success": false,
+      "layer_score": 25.0,
+      "regression_ok": false,
+      "tool_calls": 9,
+      "duration_s": 4.26,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [
+        "shop/models.py",
+        "shop/db.py",
+        "shop/repositories.py"
+      ],
+      "layers": [
+        [
+          "api",
+          false
+        ],
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          false
+        ],
+        [
+          "database",
+          false
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.436280"
+    },
+    {
+      "run_id": 29,
+      "task_id": 14,
+      "task_key": "1-gift_note-persisted",
+      "category": "field_propagation",
+      "scope": "persisted",
+      "path_length": 4,
+      "required_files": 5,
+      "patch_lines": 19,
+      "agent": "Fixture \u00b7 Graph-guided",
+      "agent_key": "fixture-graph",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "graph_assisted",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 15,
+      "duration_s": 5.0,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "api",
+          true
+        ],
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          true
+        ],
+        [
+          "database",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.449540"
+    },
+    {
+      "run_id": 30,
+      "task_id": 15,
+      "task_key": "1-gift_note-stored_internal",
+      "category": "field_propagation",
+      "scope": "stored_internal",
+      "path_length": 3,
+      "required_files": 5,
+      "patch_lines": 18,
+      "agent": "Fixture \u00b7 Call-chain explorer",
+      "agent_key": "fixture-explorer",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "standard",
+      "success": false,
+      "layer_score": 33.3,
+      "regression_ok": false,
+      "tool_calls": 9,
+      "duration_s": 4.23,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [
+        "shop/models.py",
+        "shop/db.py",
+        "shop/repositories.py"
+      ],
+      "layers": [
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          false
+        ],
+        [
+          "database",
+          false
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.462973"
+    },
+    {
+      "run_id": 31,
+      "task_id": 15,
+      "task_key": "1-gift_note-stored_internal",
+      "category": "field_propagation",
+      "scope": "stored_internal",
+      "path_length": 3,
+      "required_files": 5,
+      "patch_lines": 18,
+      "agent": "Fixture \u00b7 Graph-guided",
+      "agent_key": "fixture-graph",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "graph_assisted",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 15,
+      "duration_s": 4.76,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "validation",
+          true
+        ],
+        [
+          "business",
+          true
+        ],
+        [
+          "database",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.478913"
+    },
+    {
+      "run_id": 32,
+      "task_id": 16,
+      "task_key": "1-gift_note-api_echo",
+      "category": "field_propagation",
+      "scope": "api_echo",
+      "path_length": 2,
+      "required_files": 2,
+      "patch_lines": 8,
+      "agent": "Fixture \u00b7 Call-chain explorer",
+      "agent_key": "fixture-explorer",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "standard",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 9,
+      "duration_s": 3.94,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "api",
+          true
+        ],
+        [
+          "validation",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.491898"
+    },
+    {
+      "run_id": 33,
+      "task_id": 16,
+      "task_key": "1-gift_note-api_echo",
+      "category": "field_propagation",
+      "scope": "api_echo",
+      "path_length": 2,
+      "required_files": 2,
+      "patch_lines": 8,
+      "agent": "Fixture \u00b7 Graph-guided",
+      "agent_key": "fixture-graph",
+      "provider": "fixture",
+      "model": null,
+      "is_ai_model": false,
+      "mode": "graph_assisted",
+      "success": true,
+      "layer_score": 100.0,
+      "regression_ok": true,
+      "tool_calls": 12,
+      "duration_s": 4.3,
+      "tokens_in": null,
+      "tokens_out": null,
+      "missed_files": [],
+      "layers": [
+        [
+          "api",
+          true
+        ],
+        [
+          "validation",
+          true
+        ]
+      ],
+      "tampering": false,
+      "created_at": "2026-12-03T02:12:19.503499"
+    }
+  ]
+}

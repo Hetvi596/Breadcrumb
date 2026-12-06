@@ -1,0 +1,37 @@
+--- a/shop/schemas.py
++++ b/shop/schemas.py
+@@ -1,5 +1,7 @@
+ """Request validation and response serialisation."""
+ from __future__ import annotations
++
++import re
+ 
+ from .models import Order
+ 
+@@ -24,9 +26,13 @@
+         if quantity <= 0 or unit_price < 0:
+             raise ValidationError("items need a positive quantity and a non-negative price")
+         clean_items.append({"sku": str(item["sku"]), "quantity": quantity, "unit_price": unit_price})
++    currency = str(payload.get("currency", "USD")).strip().upper()
++    if not re.fullmatch(r"[A-Z]{3}", currency):
++        raise ValidationError("currency must be a three-letter ISO code")
+     return {
+         "customer": customer,
+         "items": clean_items,
++        "currency": currency,
+     }
+ 
+ 
+--- a/shop/routes.py
++++ b/shop/routes.py
+@@ -30,7 +30,9 @@
+         except ValidationError as exc:
+             return 400, {"error": str(exc)}
+         order = self.service.create_order(payload)
+-        return 201, serialize_order(order)
++        response = serialize_order(order)
++        response['currency'] = payload['currency']
++        return 201, response
+ 
+     def get_order(self, order_id: int) -> tuple[int, object]:
+         order = self.service.get_order(order_id)

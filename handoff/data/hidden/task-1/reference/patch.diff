@@ -1,0 +1,115 @@
+--- a/shop/models.py
++++ b/shop/models.py
+@@ -18,3 +18,4 @@
+     items: list[OrderItem] = field(default_factory=list)
+     total_amount: float = 0.0
+     status: str = "pending"
++    currency: str = 'USD'
+--- a/shop/db.py
++++ b/shop/db.py
+@@ -8,7 +8,8 @@
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     customer TEXT NOT NULL,
+     total_amount REAL NOT NULL,
+-    status TEXT NOT NULL
++    status TEXT NOT NULL,
++    currency TEXT NOT NULL DEFAULT 'USD'
+ );
+ CREATE TABLE IF NOT EXISTS order_items (
+     order_id INTEGER NOT NULL REFERENCES orders(id),
+--- a/shop/repositories.py
++++ b/shop/repositories.py
+@@ -12,8 +12,8 @@
+ 
+     def add(self, order: Order) -> Order:
+         cur = self.conn.execute(
+-            "INSERT INTO orders (customer, total_amount, status) VALUES (?, ?, ?)",
+-            (order.customer, order.total_amount, order.status),
++            "INSERT INTO orders (customer, total_amount, status, currency) VALUES (?, ?, ?, ?)",
++            (order.customer, order.total_amount, order.status, order.currency),
+         )
+         order.id = cur.lastrowid
+         self.conn.executemany(
+@@ -25,14 +25,14 @@
+ 
+     def get(self, order_id: int) -> Order | None:
+         row = self.conn.execute(
+-            "SELECT id, customer, total_amount, status FROM orders WHERE id = ?", (order_id,)
++            "SELECT id, customer, total_amount, status, currency FROM orders WHERE id = ?", (order_id,)
+         ).fetchone()
+         if row is None:
+             return None
+         return self._hydrate(row)
+ 
+     def list(self) -> list[Order]:
+-        rows = self.conn.execute("SELECT id, customer, total_amount, status FROM orders ORDER BY id").fetchall()
++        rows = self.conn.execute("SELECT id, customer, total_amount, status, currency FROM orders ORDER BY id").fetchall()
+         return [self._hydrate(r) for r in rows]
+ 
+     def _hydrate(self, row: sqlite3.Row) -> Order:
+@@ -48,4 +48,5 @@
+             items=items,
+             total_amount=row["total_amount"],
+             status=row["status"],
++            currency=row["currency"],
+         )
+--- a/shop/services.py
++++ b/shop/services.py
+@@ -17,6 +17,7 @@
+             customer=payload["customer"],
+             items=items,
+             total_amount=total,
++            currency=payload.get('currency', 'USD'),
+         )
+         return self.repo.add(order)
+ 
+--- a/shop/schemas.py
++++ b/shop/schemas.py
+@@ -1,5 +1,7 @@
+ """Request validation and response serialisation."""
+ from __future__ import annotations
++
++import re
+ 
+ from .models import Order
+ 
+@@ -24,9 +26,13 @@
+         if quantity <= 0 or unit_price < 0:
+             raise ValidationError("items need a positive quantity and a non-negative price")
+         clean_items.append({"sku": str(item["sku"]), "quantity": quantity, "unit_price": unit_price})
++    currency = str(payload.get("currency", "USD")).strip().upper()
++    if not re.fullmatch(r"[A-Z]{3}", currency):
++        raise ValidationError("currency must be a three-letter ISO code")
+     return {
+         "customer": customer,
+         "items": clean_items,
++        "currency": currency,
+     }
+ 
+ 
+@@ -37,4 +43,5 @@
+         "items": [{"sku": i.sku, "quantity": i.quantity, "unit_price": i.unit_price} for i in order.items],
+         "total_amount": order.total_amount,
+         "status": order.status,
++        "currency": order.currency,
+     }
+--- a/shop/reports.py
++++ b/shop/reports.py
+@@ -6,7 +6,7 @@
+ 
+ from .models import Order
+ 
+-CSV_COLUMNS = ["id", "customer", "total_amount", "status"]
++CSV_COLUMNS = ["id", "customer", "total_amount", "status", "currency"]
+ 
+ 
+ def orders_csv(orders: list[Order]) -> str:
+@@ -14,7 +14,7 @@
+     writer = csv.writer(buf, lineterminator="\n")
+     writer.writerow(CSV_COLUMNS)
+     for order in orders:
+-        writer.writerow([order.id, order.customer, f"{order.total_amount:.2f}", order.status])
++        writer.writerow([order.id, order.customer, f"{order.total_amount:.2f}", order.status, order.currency])
+     return buf.getvalue()
+ 
+ 

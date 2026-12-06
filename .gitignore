@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.local
+.env.*
+!.env.example
+**/.env.*
+!**/.env.example
+*.log
+*.pem
+*.key
+**/__pycache__/
+Breadcrumb-handoff.zip

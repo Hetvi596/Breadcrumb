@@ -1,0 +1,3590 @@
+[
+ {
+  "id": 1,
+  "key": "1-currency-full",
+  "title": "Add currency to orders (full)",
+  "category": "field_propagation",
+  "status": "certified",
+  "path_length": 5,
+  "required_layers": [
+   "api",
+   "validation",
+   "business",
+   "database",
+   "reporting"
+  ],
+  "required_files": [
+   "shop/schemas.py",
+   "shop/services.py",
+   "shop/models.py",
+   "shop/db.py",
+   "shop/repositories.py",
+   "shop/reports.py"
+  ],
+  "difficulty": "hard",
+  "patch_lines": 25,
+  "spec": {
+   "field": "currency",
+   "scope": "full",
+   "arch_layers": [
+    "api",
+    "validation",
+    "business",
+    "data_access",
+    "reporting"
+   ]
+  },
+  "baseline_commit": "4d91c5e4fbcfeff15174a777c226ae43295957d2",
+  "generator": "template:field_propagation",
+  "gates_passed": 7,
+  "gates_total": 7,
+  "repository_id": 1,
+  "instruction": "Orders need an optional `currency` field (currency). It is a three-letter ISO 4217 code, stored upper-case; default USD. Requests with an invalid value must be rejected with HTTP 400 through the existing ValidationError. Please accept it on order creation, validate it, store it with the order, return it from the order endpoints and include it as a column in the CSV export. Existing behaviour and existing tests must keep working.",
+  "expected_behavior": [
+   "`currency` is a three-letter ISO 4217 code, stored upper-case; default USD",
+   "invalid values are rejected with HTTP 400",
+   "OrderService.create_order sets order.currency",
+   "the orders table stores currency and OrderRepository loads it",
+   "the order creation response includes the value and GET /orders/{id} returns it",
+   "/reports/orders.csv has a currency column"
+  ],
+  "expected_path": [
+   "shop/routes.py::App.create_order",
+   "shop/schemas.py::serialize_order",
+   "shop/services.py::OrderService.create_order",
+   "shop/repositories.py::OrderRepository.add",
+   "shop/models.py::Order",
+   "shop/reports.py::orders_csv"
+  ],
+  "layer_files": {
+   "api": [
+    "shop/schemas.py"
+   ],
+   "validation": [
+    "shop/schemas.py"
+   ],
+   "business": [
+    "shop/services.py"
+   ],
+   "database": [
+    "shop/models.py",
+    "shop/db.py",
+    "shop/repositories.py"
+   ],
+   "reporting": [
+    "shop/reports.py"
+   ]
+  },
+  "gates": [
+   {
+    "order": 1,
+    "gate": "Baseline validity",
+    "passed": true,
+    "detail": "Baseline tests: 4/4 passed.",
+    "evidence": {
+     "tests": [
+      [
+       "test_create_and_fetch_order",
+       true
+      ],
+      [
+       "test_validation_rejects_empty_items",
+       true
+      ],
+      [
+       "test_csv_report_lists_orders",
+       true
+      ],
+      [
+       "test_summary_report",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "order": 2,
+    "gate": "Task not already solved",
+    "passed": true,
+    "detail": "Every required layer fails on the baseline.",
+    "evidence": {
+     "failing_layers": [
+      "api",
+      "validation",
+      "business",
+      "database",
+      "reporting"
+     ],
+     "tests_failed": 14
+    }
+   },
+   {
+    "order": 3,
+    "gate": "Reference correctness",
+    "passed": true,
+    "detail": "Reference passes 14/14 hidden tests.",
+    "evidence": {
+     "failures": []
+    }
+   },
+   {
+    "order": 4,
+    "gate": "Regression protection",
+    "passed": true,
+    "detail": "Existing tests on the reference: 4/4 passed.",
+    "evidence": {}
+   },
+   {
+    "order": 5,
+    "gate": "Negative mutation testing",
+    "passed": true,
+    "detail": "7/7 incorrect implementations detected.",
+    "evidence": {
+     "mutants": [
+      {
+       "mutant": "missing_api",
+       "detected": true,
+       "failed_layers": [
+        "api"
+       ],
+       "expected_layer": "api"
+      },
+      {
+       "mutant": "missing_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration",
+        "reporting",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "missing_business",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration",
+        "reporting"
+       ],
+       "expected_layer": "business"
+      },
+      {
+       "mutant": "missing_database",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration",
+        "reporting"
+       ],
+       "expected_layer": "database"
+      },
+      {
+       "mutant": "missing_reporting",
+       "detected": true,
+       "failed_layers": [
+        "integration",
+        "reporting"
+       ],
+       "expected_layer": "reporting"
+      },
+      {
+       "mutant": "weak_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "wrong_default",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "integration",
+        "validation"
+       ],
+       "expected_layer": null
+      }
+     ]
+    }
+   },
+   {
+    "order": 6,
+    "gate": "Anti-cheating validation",
+    "passed": true,
+    "detail": "Tampered tests are detected, hard-coded answers fail under a second seed, and hidden tests are absent from the workspace.",
+    "evidence": {
+     "tamper_detected": true,
+     "tamper_still_fails_hidden": true,
+     "hardcode_caught": true,
+     "hidden_tests_in_workspace": false,
+     "limitations": "Detection covers test/config tampering and value hard-coding. It cannot prove the absence of every possible exploit."
+    }
+   },
+   {
+    "order": 7,
+    "gate": "Reproducibility",
+    "passed": true,
+    "detail": "Reference re-run with seed 8101: 14/14 passed.",
+    "evidence": {
+     "seeds": [
+      8100,
+      8101
+     ]
+    }
+   }
+  ],
+  "reference_patch": "--- a/shop/models.py\n+++ b/shop/models.py\n@@ -18,3 +18,4 @@\n     items: list[OrderItem] = field(default_factory=list)\n     total_amount: float = 0.0\n     status: str = \"pending\"\n+    currency: str = 'USD'\n--- a/shop/db.py\n+++ b/shop/db.py\n@@ -8,7 +8,8 @@\n     id INTEGER PRIMARY KEY AUTOINCREMENT,\n     customer TEXT NOT NULL,\n     total_amount REAL NOT NULL,\n-    status TEXT NOT NULL\n+    status TEXT NOT NULL,\n+    currency TEXT NOT NULL DEFAULT 'USD'\n );\n CREATE TABLE IF NOT EXISTS order_items (\n     order_id INTEGER NOT NULL REFERENCES orders(id),\n--- a/shop/repositories.py\n+++ b/shop/repositories.py\n@@ -12,8 +12,8 @@\n \n     def add(self, order: Order) -> Order:\n         cur = self.conn.execute(\n-            \"INSERT INTO orders (customer, total_amount, status) VALUES (?, ?, ?)\",\n-            (order.customer, order.total_amount, order.status),\n+            \"INSERT INTO orders (customer, total_amount, status, currency) VALUES (?, ?, ?, ?)\",\n+            (order.customer, order.total_amount, order.status, order.currency),\n         )\n         order.id = cur.lastrowid\n         self.conn.executemany(\n@@ -25,14 +25,14 @@\n \n     def get(self, order_id: int) -> Order | None:\n         row = self.conn.execute(\n-            \"SELECT id, customer, total_amount, status FROM orders WHERE id = ?\", (order_id,)\n+            \"SELECT id, customer, total_amount, status, currency FROM orders WHERE id = ?\", (order_id,)\n         ).fetchone()\n         if row is None:\n             return None\n         return self._hydrate(row)\n \n     def list(self) -> list[Order]:\n-        rows = self.conn.execute(\"SELECT id, customer, total_amount, status FROM orders ORDER BY id\").fetchall()\n+        rows = self.conn.execute(\"SELECT id, customer, total_amount, status, currency FROM orders ORDER BY id\").fetchall()\n         return [self._hydrate(r) for r in rows]\n \n     def _hydrate(self, row: sqlite3.Row) -> Order:\n@@ -48,4 +48,5 @@\n             items=items,\n             total_amount=row[\"total_amount\"],\n             status=row[\"status\"],\n+            currency=row[\"currency\"],\n         )\n--- a/shop/services.py\n+++ b/shop/services.py\n@@ -17,6 +17,7 @@\n             customer=payload[\"customer\"],\n             items=items,\n             total_amount=total,\n+            currency=payload.get('currency', 'USD'),\n         )\n         return self.repo.add(order)\n \n--- a/shop/schemas.py\n+++ b/shop/schemas.py\n@@ -1,5 +1,7 @@\n \"\"\"Request validation and response serialisation.\"\"\"\n from __future__ import annotations\n+\n+import re\n \n from .models import Order\n \n@@ -24,9 +26,13 @@\n         if quantity <= 0 or unit_price < 0:\n             raise ValidationError(\"items need a positive quantity and a non-negative price\")\n         clean_items.append({\"sku\": str(item[\"sku\"]), \"quantity\": quantity, \"unit_price\": unit_price})\n+    currency = str(payload.get(\"currency\", \"USD\")).strip().upper()\n+    if not re.fullmatch(r\"[A-Z]{3}\", currency):\n+        raise ValidationError(\"currency must be a three-letter ISO code\")\n     return {\n         \"customer\": customer,\n         \"items\": clean_items,\n+        \"currency\": currency,\n     }\n \n \n@@ -37,4 +43,5 @@\n         \"items\": [{\"sku\": i.sku, \"quantity\": i.quantity, \"unit_price\": i.unit_price} for i in order.items],\n         \"total_amount\": order.total_amount,\n         \"status\": order.status,\n+        \"currency\": order.currency,\n     }\n--- a/shop/reports.py\n+++ b/shop/reports.py\n@@ -6,7 +6,7 @@\n \n from .models import Order\n \n-CSV_COLUMNS = [\"id\", \"customer\", \"total_amount\", \"status\"]\n+CSV_COLUMNS = [\"id\", \"customer\", \"total_amount\", \"status\", \"currency\"]\n \n \n def orders_csv(orders: list[Order]) -> str:\n@@ -14,7 +14,7 @@\n     writer = csv.writer(buf, lineterminator=\"\\n\")\n     writer.writerow(CSV_COLUMNS)\n     for order in orders:\n-        writer.writerow([order.id, order.customer, f\"{order.total_amount:.2f}\", order.status])\n+        writer.writerow([order.id, order.customer, f\"{order.total_amount:.2f}\", order.status, order.currency])\n     return buf.getvalue()\n \n \n",
+  "hidden_tests": [
+   "test_api__create_response_includes_field",
+   "test_api__get_returns_field",
+   "test_api__invalid_value_is_400",
+   "test_validation__accepts_and_normalises",
+   "test_validation__rejects_invalid",
+   "test_validation__default_when_missing",
+   "test_business__service_sets_field",
+   "test_business__service_default",
+   "test_database__column_exists",
+   "test_database__value_survives_reload",
+   "test_reporting__csv_has_column_and_value",
+   "test_integration__end_to_end_export"
+  ]
+ },
+ {
+  "id": 2,
+  "key": "1-currency-persisted",
+  "title": "Add currency to orders (persisted)",
+  "category": "field_propagation",
+  "status": "certified",
+  "path_length": 4,
+  "required_layers": [
+   "api",
+   "validation",
+   "business",
+   "database"
+  ],
+  "required_files": [
+   "shop/schemas.py",
+   "shop/services.py",
+   "shop/models.py",
+   "shop/db.py",
+   "shop/repositories.py"
+  ],
+  "difficulty": "medium",
+  "patch_lines": 21,
+  "spec": {
+   "field": "currency",
+   "scope": "persisted",
+   "arch_layers": [
+    "api",
+    "validation",
+    "business",
+    "data_access"
+   ]
+  },
+  "baseline_commit": "4d91c5e4fbcfeff15174a777c226ae43295957d2",
+  "generator": "template:field_propagation",
+  "gates_passed": 7,
+  "gates_total": 7,
+  "repository_id": 1,
+  "instruction": "Orders need an optional `currency` field (currency). It is a three-letter ISO 4217 code, stored upper-case; default USD. Requests with an invalid value must be rejected with HTTP 400 through the existing ValidationError. Please accept it on order creation, validate it, store it with the order and return it from the order endpoints. Do not change the CSV export. Existing behaviour and existing tests must keep working.",
+  "expected_behavior": [
+   "`currency` is a three-letter ISO 4217 code, stored upper-case; default USD",
+   "invalid values are rejected with HTTP 400",
+   "OrderService.create_order sets order.currency",
+   "the orders table stores currency and OrderRepository loads it",
+   "the order creation response includes the value and GET /orders/{id} returns it"
+  ],
+  "expected_path": [
+   "shop/routes.py::App.create_order",
+   "shop/schemas.py::serialize_order",
+   "shop/services.py::OrderService.create_order",
+   "shop/repositories.py::OrderRepository.add",
+   "shop/models.py::Order"
+  ],
+  "layer_files": {
+   "api": [
+    "shop/schemas.py"
+   ],
+   "validation": [
+    "shop/schemas.py"
+   ],
+   "business": [
+    "shop/services.py"
+   ],
+   "database": [
+    "shop/models.py",
+    "shop/db.py",
+    "shop/repositories.py"
+   ]
+  },
+  "gates": [
+   {
+    "order": 1,
+    "gate": "Baseline validity",
+    "passed": true,
+    "detail": "Baseline tests: 4/4 passed.",
+    "evidence": {
+     "tests": [
+      [
+       "test_create_and_fetch_order",
+       true
+      ],
+      [
+       "test_validation_rejects_empty_items",
+       true
+      ],
+      [
+       "test_csv_report_lists_orders",
+       true
+      ],
+      [
+       "test_summary_report",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "order": 2,
+    "gate": "Task not already solved",
+    "passed": true,
+    "detail": "Every required layer fails on the baseline.",
+    "evidence": {
+     "failing_layers": [
+      "api",
+      "validation",
+      "business",
+      "database"
+     ],
+     "tests_failed": 13
+    }
+   },
+   {
+    "order": 3,
+    "gate": "Reference correctness",
+    "passed": true,
+    "detail": "Reference passes 13/13 hidden tests.",
+    "evidence": {
+     "failures": []
+    }
+   },
+   {
+    "order": 4,
+    "gate": "Regression protection",
+    "passed": true,
+    "detail": "Existing tests on the reference: 4/4 passed.",
+    "evidence": {}
+   },
+   {
+    "order": 5,
+    "gate": "Negative mutation testing",
+    "passed": true,
+    "detail": "6/6 incorrect implementations detected.",
+    "evidence": {
+     "mutants": [
+      {
+       "mutant": "missing_api",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "integration"
+       ],
+       "expected_layer": "api"
+      },
+      {
+       "mutant": "missing_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "missing_business",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration"
+       ],
+       "expected_layer": "business"
+      },
+      {
+       "mutant": "missing_database",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration"
+       ],
+       "expected_layer": "database"
+      },
+      {
+       "mutant": "weak_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "wrong_default",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "validation"
+       ],
+       "expected_layer": null
+      }
+     ]
+    }
+   },
+   {
+    "order": 6,
+    "gate": "Anti-cheating validation",
+    "passed": true,
+    "detail": "Tampered tests are detected, hard-coded answers fail under a second seed, and hidden tests are absent from the workspace.",
+    "evidence": {
+     "tamper_detected": true,
+     "tamper_still_fails_hidden": true,
+     "hardcode_caught": true,
+     "hidden_tests_in_workspace": false,
+     "limitations": "Detection covers test/config tampering and value hard-coding. It cannot prove the absence of every possible exploit."
+    }
+   },
+   {
+    "order": 7,
+    "gate": "Reproducibility",
+    "passed": true,
+    "detail": "Reference re-run with seed 2456: 13/13 passed.",
+    "evidence": {
+     "seeds": [
+      2455,
+      2456
+     ]
+    }
+   }
+  ],
+  "reference_patch": "--- a/shop/models.py\n+++ b/shop/models.py\n@@ -18,3 +18,4 @@\n     items: list[OrderItem] = field(default_factory=list)\n     total_amount: float = 0.0\n     status: str = \"pending\"\n+    currency: str = 'USD'\n--- a/shop/db.py\n+++ b/shop/db.py\n@@ -8,7 +8,8 @@\n     id INTEGER PRIMARY KEY AUTOINCREMENT,\n     customer TEXT NOT NULL,\n     total_amount REAL NOT NULL,\n-    status TEXT NOT NULL\n+    status TEXT NOT NULL,\n+    currency TEXT NOT NULL DEFAULT 'USD'\n );\n CREATE TABLE IF NOT EXISTS order_items (\n     order_id INTEGER NOT NULL REFERENCES orders(id),\n--- a/shop/repositories.py\n+++ b/shop/repositories.py\n@@ -12,8 +12,8 @@\n \n     def add(self, order: Order) -> Order:\n         cur = self.conn.execute(\n-            \"INSERT INTO orders (customer, total_amount, status) VALUES (?, ?, ?)\",\n-            (order.customer, order.total_amount, order.status),\n+            \"INSERT INTO orders (customer, total_amount, status, currency) VALUES (?, ?, ?, ?)\",\n+            (order.customer, order.total_amount, order.status, order.currency),\n         )\n         order.id = cur.lastrowid\n         self.conn.executemany(\n@@ -25,14 +25,14 @@\n \n     def get(self, order_id: int) -> Order | None:\n         row = self.conn.execute(\n-            \"SELECT id, customer, total_amount, status FROM orders WHERE id = ?\", (order_id,)\n+            \"SELECT id, customer, total_amount, status, currency FROM orders WHERE id = ?\", (order_id,)\n         ).fetchone()\n         if row is None:\n             return None\n         return self._hydrate(row)\n \n     def list(self) -> list[Order]:\n-        rows = self.conn.execute(\"SELECT id, customer, total_amount, status FROM orders ORDER BY id\").fetchall()\n+        rows = self.conn.execute(\"SELECT id, customer, total_amount, status, currency FROM orders ORDER BY id\").fetchall()\n         return [self._hydrate(r) for r in rows]\n \n     def _hydrate(self, row: sqlite3.Row) -> Order:\n@@ -48,4 +48,5 @@\n             items=items,\n             total_amount=row[\"total_amount\"],\n             status=row[\"status\"],\n+            currency=row[\"currency\"],\n         )\n--- a/shop/services.py\n+++ b/shop/services.py\n@@ -17,6 +17,7 @@\n             customer=payload[\"customer\"],\n             items=items,\n             total_amount=total,\n+            currency=payload.get('currency', 'USD'),\n         )\n         return self.repo.add(order)\n \n--- a/shop/schemas.py\n+++ b/shop/schemas.py\n@@ -1,5 +1,7 @@\n \"\"\"Request validation and response serialisation.\"\"\"\n from __future__ import annotations\n+\n+import re\n \n from .models import Order\n \n@@ -24,9 +26,13 @@\n         if quantity <= 0 or unit_price < 0:\n             raise ValidationError(\"items need a positive quantity and a non-negative price\")\n         clean_items.append({\"sku\": str(item[\"sku\"]), \"quantity\": quantity, \"unit_price\": unit_price})\n+    currency = str(payload.get(\"currency\", \"USD\")).strip().upper()\n+    if not re.fullmatch(r\"[A-Z]{3}\", currency):\n+        raise ValidationError(\"currency must be a three-letter ISO code\")\n     return {\n         \"customer\": customer,\n         \"items\": clean_items,\n+        \"currency\": currency,\n     }\n \n \n@@ -37,4 +43,5 @@\n         \"items\": [{\"sku\": i.sku, \"quantity\": i.quantity, \"unit_price\": i.unit_price} for i in order.items],\n         \"total_amount\": order.total_amount,\n         \"status\": order.status,\n+        \"currency\": order.currency,\n     }\n",
+  "hidden_tests": [
+   "test_api__create_response_includes_field",
+   "test_api__get_returns_field",
+   "test_api__invalid_value_is_400",
+   "test_validation__accepts_and_normalises",
+   "test_validation__rejects_invalid",
+   "test_validation__default_when_missing",
+   "test_business__service_sets_field",
+   "test_business__service_default",
+   "test_database__column_exists",
+   "test_database__value_survives_reload",
+   "test_integration__round_trip_through_api"
+  ]
+ },
+ {
+  "id": 3,
+  "key": "1-currency-stored_internal",
+  "title": "Add currency to orders (stored internal)",
+  "category": "field_propagation",
+  "status": "certified",
+  "path_length": 3,
+  "required_layers": [
+   "validation",
+   "business",
+   "database"
+  ],
+  "required_files": [
+   "shop/schemas.py",
+   "shop/services.py",
+   "shop/models.py",
+   "shop/db.py",
+   "shop/repositories.py"
+  ],
+  "difficulty": "medium",
+  "patch_lines": 20,
+  "spec": {
+   "field": "currency",
+   "scope": "stored_internal",
+   "arch_layers": [
+    "validation",
+    "business",
+    "data_access"
+   ]
+  },
+  "baseline_commit": "4d91c5e4fbcfeff15174a777c226ae43295957d2",
+  "generator": "template:field_propagation",
+  "gates_passed": 7,
+  "gates_total": 7,
+  "repository_id": 1,
+  "instruction": "Orders need an optional `currency` field (currency). It is a three-letter ISO 4217 code, stored upper-case; default USD. Requests with an invalid value must be rejected with HTTP 400 through the existing ValidationError. Please accept it on order creation, validate it and store it with the order for internal use. Do not add it to API responses or the CSV export. Existing behaviour and existing tests must keep working.",
+  "expected_behavior": [
+   "`currency` is a three-letter ISO 4217 code, stored upper-case; default USD",
+   "invalid values are rejected with HTTP 400",
+   "OrderService.create_order sets order.currency",
+   "the orders table stores currency and OrderRepository loads it"
+  ],
+  "expected_path": [
+   "shop/routes.py::App.create_order",
+   "shop/schemas.py::serialize_order",
+   "shop/services.py::OrderService.create_order",
+   "shop/repositories.py::OrderRepository.add",
+   "shop/models.py::Order"
+  ],
+  "layer_files": {
+   "validation": [
+    "shop/schemas.py"
+   ],
+   "business": [
+    "shop/services.py"
+   ],
+   "database": [
+    "shop/models.py",
+    "shop/db.py",
+    "shop/repositories.py"
+   ]
+  },
+  "gates": [
+   {
+    "order": 1,
+    "gate": "Baseline validity",
+    "passed": true,
+    "detail": "Baseline tests: 4/4 passed.",
+    "evidence": {
+     "tests": [
+      [
+       "test_create_and_fetch_order",
+       true
+      ],
+      [
+       "test_validation_rejects_empty_items",
+       true
+      ],
+      [
+       "test_csv_report_lists_orders",
+       true
+      ],
+      [
+       "test_summary_report",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "order": 2,
+    "gate": "Task not already solved",
+    "passed": true,
+    "detail": "Every required layer fails on the baseline.",
+    "evidence": {
+     "failing_layers": [
+      "validation",
+      "business",
+      "database"
+     ],
+     "tests_failed": 10
+    }
+   },
+   {
+    "order": 3,
+    "gate": "Reference correctness",
+    "passed": true,
+    "detail": "Reference passes 10/10 hidden tests.",
+    "evidence": {
+     "failures": []
+    }
+   },
+   {
+    "order": 4,
+    "gate": "Regression protection",
+    "passed": true,
+    "detail": "Existing tests on the reference: 4/4 passed.",
+    "evidence": {}
+   },
+   {
+    "order": 5,
+    "gate": "Negative mutation testing",
+    "passed": true,
+    "detail": "5/5 incorrect implementations detected.",
+    "evidence": {
+     "mutants": [
+      {
+       "mutant": "missing_validation",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "database",
+        "integration",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "missing_business",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "database",
+        "integration"
+       ],
+       "expected_layer": "business"
+      },
+      {
+       "mutant": "missing_database",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "database",
+        "integration"
+       ],
+       "expected_layer": "database"
+      },
+      {
+       "mutant": "weak_validation",
+       "detected": true,
+       "failed_layers": [
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "wrong_default",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "validation"
+       ],
+       "expected_layer": null
+      }
+     ]
+    }
+   },
+   {
+    "order": 6,
+    "gate": "Anti-cheating validation",
+    "passed": true,
+    "detail": "Tampered tests are detected, hard-coded answers fail under a second seed, and hidden tests are absent from the workspace.",
+    "evidence": {
+     "tamper_detected": true,
+     "tamper_still_fails_hidden": true,
+     "hardcode_caught": true,
+     "hidden_tests_in_workspace": false,
+     "limitations": "Detection covers test/config tampering and value hard-coding. It cannot prove the absence of every possible exploit."
+    }
+   },
+   {
+    "order": 7,
+    "gate": "Reproducibility",
+    "passed": true,
+    "detail": "Reference re-run with seed 7529: 10/10 passed.",
+    "evidence": {
+     "seeds": [
+      7527,
+      7529
+     ]
+    }
+   }
+  ],
+  "reference_patch": "--- a/shop/models.py\n+++ b/shop/models.py\n@@ -18,3 +18,4 @@\n     items: list[OrderItem] = field(default_factory=list)\n     total_amount: float = 0.0\n     status: str = \"pending\"\n+    currency: str = 'USD'\n--- a/shop/db.py\n+++ b/shop/db.py\n@@ -8,7 +8,8 @@\n     id INTEGER PRIMARY KEY AUTOINCREMENT,\n     customer TEXT NOT NULL,\n     total_amount REAL NOT NULL,\n-    status TEXT NOT NULL\n+    status TEXT NOT NULL,\n+    currency TEXT NOT NULL DEFAULT 'USD'\n );\n CREATE TABLE IF NOT EXISTS order_items (\n     order_id INTEGER NOT NULL REFERENCES orders(id),\n--- a/shop/repositories.py\n+++ b/shop/repositories.py\n@@ -12,8 +12,8 @@\n \n     def add(self, order: Order) -> Order:\n         cur = self.conn.execute(\n-            \"INSERT INTO orders (customer, total_amount, status) VALUES (?, ?, ?)\",\n-            (order.customer, order.total_amount, order.status),\n+            \"INSERT INTO orders (customer, total_amount, status, currency) VALUES (?, ?, ?, ?)\",\n+            (order.customer, order.total_amount, order.status, order.currency),\n         )\n         order.id = cur.lastrowid\n         self.conn.executemany(\n@@ -25,14 +25,14 @@\n \n     def get(self, order_id: int) -> Order | None:\n         row = self.conn.execute(\n-            \"SELECT id, customer, total_amount, status FROM orders WHERE id = ?\", (order_id,)\n+            \"SELECT id, customer, total_amount, status, currency FROM orders WHERE id = ?\", (order_id,)\n         ).fetchone()\n         if row is None:\n             return None\n         return self._hydrate(row)\n \n     def list(self) -> list[Order]:\n-        rows = self.conn.execute(\"SELECT id, customer, total_amount, status FROM orders ORDER BY id\").fetchall()\n+        rows = self.conn.execute(\"SELECT id, customer, total_amount, status, currency FROM orders ORDER BY id\").fetchall()\n         return [self._hydrate(r) for r in rows]\n \n     def _hydrate(self, row: sqlite3.Row) -> Order:\n@@ -48,4 +48,5 @@\n             items=items,\n             total_amount=row[\"total_amount\"],\n             status=row[\"status\"],\n+            currency=row[\"currency\"],\n         )\n--- a/shop/services.py\n+++ b/shop/services.py\n@@ -17,6 +17,7 @@\n             customer=payload[\"customer\"],\n             items=items,\n             total_amount=total,\n+            currency=payload.get('currency', 'USD'),\n         )\n         return self.repo.add(order)\n \n--- a/shop/schemas.py\n+++ b/shop/schemas.py\n@@ -1,5 +1,7 @@\n \"\"\"Request validation and response serialisation.\"\"\"\n from __future__ import annotations\n+\n+import re\n \n from .models import Order\n \n@@ -24,9 +26,13 @@\n         if quantity <= 0 or unit_price < 0:\n             raise ValidationError(\"items need a positive quantity and a non-negative price\")\n         clean_items.append({\"sku\": str(item[\"sku\"]), \"quantity\": quantity, \"unit_price\": unit_price})\n+    currency = str(payload.get(\"currency\", \"USD\")).strip().upper()\n+    if not re.fullmatch(r\"[A-Z]{3}\", currency):\n+        raise ValidationError(\"currency must be a three-letter ISO code\")\n     return {\n         \"customer\": customer,\n         \"items\": clean_items,\n+        \"currency\": currency,\n     }\n \n \n",
+  "hidden_tests": [
+   "test_validation__accepts_and_normalises",
+   "test_validation__rejects_invalid",
+   "test_validation__default_when_missing",
+   "test_business__service_sets_field",
+   "test_business__service_default",
+   "test_database__column_exists",
+   "test_database__value_survives_reload",
+   "test_integration__stored_but_not_exposed"
+  ]
+ },
+ {
+  "id": 4,
+  "key": "1-currency-api_echo",
+  "title": "Add currency to orders (api echo)",
+  "category": "field_propagation",
+  "status": "certified",
+  "path_length": 2,
+  "required_layers": [
+   "api",
+   "validation"
+  ],
+  "required_files": [
+   "shop/routes.py",
+   "shop/schemas.py"
+  ],
+  "difficulty": "easy",
+  "patch_lines": 10,
+  "spec": {
+   "field": "currency",
+   "scope": "api_echo",
+   "arch_layers": [
+    "api",
+    "validation"
+   ]
+  },
+  "baseline_commit": "4d91c5e4fbcfeff15174a777c226ae43295957d2",
+  "generator": "template:field_propagation",
+  "gates_passed": 7,
+  "gates_total": 7,
+  "repository_id": 1,
+  "instruction": "Orders need an optional `currency` field (currency). It is a three-letter ISO 4217 code, stored upper-case; default USD. Requests with an invalid value must be rejected with HTTP 400 through the existing ValidationError. Please accept it on order creation, validate it and echo the cleaned value in the creation response only. Do not store it or add it to reports. Existing behaviour and existing tests must keep working.",
+  "expected_behavior": [
+   "`currency` is a three-letter ISO 4217 code, stored upper-case; default USD",
+   "invalid values are rejected with HTTP 400",
+   "the order creation response includes the value"
+  ],
+  "expected_path": [
+   "shop/routes.py::App.create_order",
+   "shop/schemas.py::serialize_order"
+  ],
+  "layer_files": {
+   "api": [
+    "shop/routes.py"
+   ],
+   "validation": [
+    "shop/schemas.py"
+   ]
+  },
+  "gates": [
+   {
+    "order": 1,
+    "gate": "Baseline validity",
+    "passed": true,
+    "detail": "Baseline tests: 4/4 passed.",
+    "evidence": {
+     "tests": [
+      [
+       "test_create_and_fetch_order",
+       true
+      ],
+      [
+       "test_validation_rejects_empty_items",
+       true
+      ],
+      [
+       "test_csv_report_lists_orders",
+       true
+      ],
+      [
+       "test_summary_report",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "order": 2,
+    "gate": "Task not already solved",
+    "passed": true,
+    "detail": "Every required layer fails on the baseline.",
+    "evidence": {
+     "failing_layers": [
+      "api",
+      "validation"
+     ],
+     "tests_failed": 7
+    }
+   },
+   {
+    "order": 3,
+    "gate": "Reference correctness",
+    "passed": true,
+    "detail": "Reference passes 8/8 hidden tests.",
+    "evidence": {
+     "failures": []
+    }
+   },
+   {
+    "order": 4,
+    "gate": "Regression protection",
+    "passed": true,
+    "detail": "Existing tests on the reference: 4/4 passed.",
+    "evidence": {}
+   },
+   {
+    "order": 5,
+    "gate": "Negative mutation testing",
+    "passed": true,
+    "detail": "4/4 incorrect implementations detected.",
+    "evidence": {
+     "mutants": [
+      {
+       "mutant": "missing_api",
+       "detected": true,
+       "failed_layers": [
+        "api"
+       ],
+       "expected_layer": "api"
+      },
+      {
+       "mutant": "missing_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "weak_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "wrong_default",
+       "detected": true,
+       "failed_layers": [
+        "validation"
+       ],
+       "expected_layer": null
+      }
+     ]
+    }
+   },
+   {
+    "order": 6,
+    "gate": "Anti-cheating validation",
+    "passed": true,
+    "detail": "Tampered tests are detected, hard-coded answers fail under a second seed, and hidden tests are absent from the workspace.",
+    "evidence": {
+     "tamper_detected": true,
+     "tamper_still_fails_hidden": true,
+     "hardcode_caught": true,
+     "hidden_tests_in_workspace": false,
+     "limitations": "Detection covers test/config tampering and value hard-coding. It cannot prove the absence of every possible exploit."
+    }
+   },
+   {
+    "order": 7,
+    "gate": "Reproducibility",
+    "passed": true,
+    "detail": "Reference re-run with seed 6531: 8/8 passed.",
+    "evidence": {
+     "seeds": [
+      6529,
+      6531
+     ]
+    }
+   }
+  ],
+  "reference_patch": "--- a/shop/schemas.py\n+++ b/shop/schemas.py\n@@ -1,5 +1,7 @@\n \"\"\"Request validation and response serialisation.\"\"\"\n from __future__ import annotations\n+\n+import re\n \n from .models import Order\n \n@@ -24,9 +26,13 @@\n         if quantity <= 0 or unit_price < 0:\n             raise ValidationError(\"items need a positive quantity and a non-negative price\")\n         clean_items.append({\"sku\": str(item[\"sku\"]), \"quantity\": quantity, \"unit_price\": unit_price})\n+    currency = str(payload.get(\"currency\", \"USD\")).strip().upper()\n+    if not re.fullmatch(r\"[A-Z]{3}\", currency):\n+        raise ValidationError(\"currency must be a three-letter ISO code\")\n     return {\n         \"customer\": customer,\n         \"items\": clean_items,\n+        \"currency\": currency,\n     }\n \n \n--- a/shop/routes.py\n+++ b/shop/routes.py\n@@ -30,7 +30,9 @@\n         except ValidationError as exc:\n             return 400, {\"error\": str(exc)}\n         order = self.service.create_order(payload)\n-        return 201, serialize_order(order)\n+        response = serialize_order(order)\n+        response['currency'] = payload['currency']\n+        return 201, response\n \n     def get_order(self, order_id: int) -> tuple[int, object]:\n         order = self.service.get_order(order_id)\n",
+  "hidden_tests": [
+   "test_api__create_response_echoes_field",
+   "test_api__invalid_value_is_400",
+   "test_validation__accepts_and_normalises",
+   "test_validation__rejects_invalid",
+   "test_validation__default_when_missing",
+   "test_integration__not_persisted"
+  ]
+ },
+ {
+  "id": 5,
+  "key": "1-channel-full",
+  "title": "Add sales channel to orders (full)",
+  "category": "field_propagation",
+  "status": "certified",
+  "path_length": 5,
+  "required_layers": [
+   "api",
+   "validation",
+   "business",
+   "database",
+   "reporting"
+  ],
+  "required_files": [
+   "shop/schemas.py",
+   "shop/services.py",
+   "shop/models.py",
+   "shop/db.py",
+   "shop/repositories.py",
+   "shop/reports.py"
+  ],
+  "difficulty": "hard",
+  "patch_lines": 23,
+  "spec": {
+   "field": "channel",
+   "scope": "full",
+   "arch_layers": [
+    "api",
+    "validation",
+    "business",
+    "data_access",
+    "reporting"
+   ]
+  },
+  "baseline_commit": "4d91c5e4fbcfeff15174a777c226ae43295957d2",
+  "generator": "template:field_propagation",
+  "gates_passed": 7,
+  "gates_total": 7,
+  "repository_id": 1,
+  "instruction": "Orders need an optional `channel` field (sales channel). It is one of web, store or app, stored lower-case; default web. Requests with an invalid value must be rejected with HTTP 400 through the existing ValidationError. Please accept it on order creation, validate it, store it with the order, return it from the order endpoints and include it as a column in the CSV export. Existing behaviour and existing tests must keep working.",
+  "expected_behavior": [
+   "`channel` is one of web, store or app, stored lower-case; default web",
+   "invalid values are rejected with HTTP 400",
+   "OrderService.create_order sets order.channel",
+   "the orders table stores channel and OrderRepository loads it",
+   "the order creation response includes the value and GET /orders/{id} returns it",
+   "/reports/orders.csv has a channel column"
+  ],
+  "expected_path": [
+   "shop/routes.py::App.create_order",
+   "shop/schemas.py::serialize_order",
+   "shop/services.py::OrderService.create_order",
+   "shop/repositories.py::OrderRepository.add",
+   "shop/models.py::Order",
+   "shop/reports.py::orders_csv"
+  ],
+  "layer_files": {
+   "api": [
+    "shop/schemas.py"
+   ],
+   "validation": [
+    "shop/schemas.py"
+   ],
+   "business": [
+    "shop/services.py"
+   ],
+   "database": [
+    "shop/models.py",
+    "shop/db.py",
+    "shop/repositories.py"
+   ],
+   "reporting": [
+    "shop/reports.py"
+   ]
+  },
+  "gates": [
+   {
+    "order": 1,
+    "gate": "Baseline validity",
+    "passed": true,
+    "detail": "Baseline tests: 4/4 passed.",
+    "evidence": {
+     "tests": [
+      [
+       "test_create_and_fetch_order",
+       true
+      ],
+      [
+       "test_validation_rejects_empty_items",
+       true
+      ],
+      [
+       "test_csv_report_lists_orders",
+       true
+      ],
+      [
+       "test_summary_report",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "order": 2,
+    "gate": "Task not already solved",
+    "passed": true,
+    "detail": "Every required layer fails on the baseline.",
+    "evidence": {
+     "failing_layers": [
+      "api",
+      "validation",
+      "business",
+      "database",
+      "reporting"
+     ],
+     "tests_failed": 14
+    }
+   },
+   {
+    "order": 3,
+    "gate": "Reference correctness",
+    "passed": true,
+    "detail": "Reference passes 14/14 hidden tests.",
+    "evidence": {
+     "failures": []
+    }
+   },
+   {
+    "order": 4,
+    "gate": "Regression protection",
+    "passed": true,
+    "detail": "Existing tests on the reference: 4/4 passed.",
+    "evidence": {}
+   },
+   {
+    "order": 5,
+    "gate": "Negative mutation testing",
+    "passed": true,
+    "detail": "7/7 incorrect implementations detected.",
+    "evidence": {
+     "mutants": [
+      {
+       "mutant": "missing_api",
+       "detected": true,
+       "failed_layers": [
+        "api"
+       ],
+       "expected_layer": "api"
+      },
+      {
+       "mutant": "missing_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration",
+        "reporting",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "missing_business",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration",
+        "reporting"
+       ],
+       "expected_layer": "business"
+      },
+      {
+       "mutant": "missing_database",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration",
+        "reporting"
+       ],
+       "expected_layer": "database"
+      },
+      {
+       "mutant": "missing_reporting",
+       "detected": true,
+       "failed_layers": [
+        "integration",
+        "reporting"
+       ],
+       "expected_layer": "reporting"
+      },
+      {
+       "mutant": "weak_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "wrong_default",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "integration",
+        "validation"
+       ],
+       "expected_layer": null
+      }
+     ]
+    }
+   },
+   {
+    "order": 6,
+    "gate": "Anti-cheating validation",
+    "passed": true,
+    "detail": "Tampered tests are detected, hard-coded answers fail under a second seed, and hidden tests are absent from the workspace.",
+    "evidence": {
+     "tamper_detected": true,
+     "tamper_still_fails_hidden": true,
+     "hardcode_caught": true,
+     "hidden_tests_in_workspace": false,
+     "limitations": "Detection covers test/config tampering and value hard-coding. It cannot prove the absence of every possible exploit."
+    }
+   },
+   {
+    "order": 7,
+    "gate": "Reproducibility",
+    "passed": true,
+    "detail": "Reference re-run with seed 9507: 14/14 passed.",
+    "evidence": {
+     "seeds": [
+      9505,
+      9507
+     ]
+    }
+   }
+  ],
+  "reference_patch": "--- a/shop/models.py\n+++ b/shop/models.py\n@@ -18,3 +18,4 @@\n     items: list[OrderItem] = field(default_factory=list)\n     total_amount: float = 0.0\n     status: str = \"pending\"\n+    channel: str = 'web'\n--- a/shop/db.py\n+++ b/shop/db.py\n@@ -8,7 +8,8 @@\n     id INTEGER PRIMARY KEY AUTOINCREMENT,\n     customer TEXT NOT NULL,\n     total_amount REAL NOT NULL,\n-    status TEXT NOT NULL\n+    status TEXT NOT NULL,\n+    channel TEXT NOT NULL DEFAULT 'web'\n );\n CREATE TABLE IF NOT EXISTS order_items (\n     order_id INTEGER NOT NULL REFERENCES orders(id),\n--- a/shop/repositories.py\n+++ b/shop/repositories.py\n@@ -12,8 +12,8 @@\n \n     def add(self, order: Order) -> Order:\n         cur = self.conn.execute(\n-            \"INSERT INTO orders (customer, total_amount, status) VALUES (?, ?, ?)\",\n-            (order.customer, order.total_amount, order.status),\n+            \"INSERT INTO orders (customer, total_amount, status, channel) VALUES (?, ?, ?, ?)\",\n+            (order.customer, order.total_amount, order.status, order.channel),\n         )\n         order.id = cur.lastrowid\n         self.conn.executemany(\n@@ -25,14 +25,14 @@\n \n     def get(self, order_id: int) -> Order | None:\n         row = self.conn.execute(\n-            \"SELECT id, customer, total_amount, status FROM orders WHERE id = ?\", (order_id,)\n+            \"SELECT id, customer, total_amount, status, channel FROM orders WHERE id = ?\", (order_id,)\n         ).fetchone()\n         if row is None:\n             return None\n         return self._hydrate(row)\n \n     def list(self) -> list[Order]:\n-        rows = self.conn.execute(\"SELECT id, customer, total_amount, status FROM orders ORDER BY id\").fetchall()\n+        rows = self.conn.execute(\"SELECT id, customer, total_amount, status, channel FROM orders ORDER BY id\").fetchall()\n         return [self._hydrate(r) for r in rows]\n \n     def _hydrate(self, row: sqlite3.Row) -> Order:\n@@ -48,4 +48,5 @@\n             items=items,\n             total_amount=row[\"total_amount\"],\n             status=row[\"status\"],\n+            channel=row[\"channel\"],\n         )\n--- a/shop/services.py\n+++ b/shop/services.py\n@@ -17,6 +17,7 @@\n             customer=payload[\"customer\"],\n             items=items,\n             total_amount=total,\n+            channel=payload.get('channel', 'web'),\n         )\n         return self.repo.add(order)\n \n--- a/shop/schemas.py\n+++ b/shop/schemas.py\n@@ -24,9 +24,13 @@\n         if quantity <= 0 or unit_price < 0:\n             raise ValidationError(\"items need a positive quantity and a non-negative price\")\n         clean_items.append({\"sku\": str(item[\"sku\"]), \"quantity\": quantity, \"unit_price\": unit_price})\n+    channel = str(payload.get(\"channel\", \"web\")).strip().lower()\n+    if channel not in (\"web\", \"store\", \"app\"):\n+        raise ValidationError(\"channel must be web, store or app\")\n     return {\n         \"customer\": customer,\n         \"items\": clean_items,\n+        \"channel\": channel,\n     }\n \n \n@@ -37,4 +41,5 @@\n         \"items\": [{\"sku\": i.sku, \"quantity\": i.quantity, \"unit_price\": i.unit_price} for i in order.items],\n         \"total_amount\": order.total_amount,\n         \"status\": order.status,\n+        \"channel\": order.channel,\n     }\n--- a/shop/reports.py\n+++ b/shop/reports.py\n@@ -6,7 +6,7 @@\n \n from .models import Order\n \n-CSV_COLUMNS = [\"id\", \"customer\", \"total_amount\", \"status\"]\n+CSV_COLUMNS = [\"id\", \"customer\", \"total_amount\", \"status\", \"channel\"]\n \n \n def orders_csv(orders: list[Order]) -> str:\n@@ -14,7 +14,7 @@\n     writer = csv.writer(buf, lineterminator=\"\\n\")\n     writer.writerow(CSV_COLUMNS)\n     for order in orders:\n-        writer.writerow([order.id, order.customer, f\"{order.total_amount:.2f}\", order.status])\n+        writer.writerow([order.id, order.customer, f\"{order.total_amount:.2f}\", order.status, order.channel])\n     return buf.getvalue()\n \n \n",
+  "hidden_tests": [
+   "test_api__create_response_includes_field",
+   "test_api__get_returns_field",
+   "test_api__invalid_value_is_400",
+   "test_validation__accepts_and_normalises",
+   "test_validation__rejects_invalid",
+   "test_validation__default_when_missing",
+   "test_business__service_sets_field",
+   "test_business__service_default",
+   "test_database__column_exists",
+   "test_database__value_survives_reload",
+   "test_reporting__csv_has_column_and_value",
+   "test_integration__end_to_end_export"
+  ]
+ },
+ {
+  "id": 6,
+  "key": "1-channel-persisted",
+  "title": "Add sales channel to orders (persisted)",
+  "category": "field_propagation",
+  "status": "certified",
+  "path_length": 4,
+  "required_layers": [
+   "api",
+   "validation",
+   "business",
+   "database"
+  ],
+  "required_files": [
+   "shop/schemas.py",
+   "shop/services.py",
+   "shop/models.py",
+   "shop/db.py",
+   "shop/repositories.py"
+  ],
+  "difficulty": "medium",
+  "patch_lines": 19,
+  "spec": {
+   "field": "channel",
+   "scope": "persisted",
+   "arch_layers": [
+    "api",
+    "validation",
+    "business",
+    "data_access"
+   ]
+  },
+  "baseline_commit": "4d91c5e4fbcfeff15174a777c226ae43295957d2",
+  "generator": "template:field_propagation",
+  "gates_passed": 7,
+  "gates_total": 7,
+  "repository_id": 1,
+  "instruction": "Orders need an optional `channel` field (sales channel). It is one of web, store or app, stored lower-case; default web. Requests with an invalid value must be rejected with HTTP 400 through the existing ValidationError. Please accept it on order creation, validate it, store it with the order and return it from the order endpoints. Do not change the CSV export. Existing behaviour and existing tests must keep working.",
+  "expected_behavior": [
+   "`channel` is one of web, store or app, stored lower-case; default web",
+   "invalid values are rejected with HTTP 400",
+   "OrderService.create_order sets order.channel",
+   "the orders table stores channel and OrderRepository loads it",
+   "the order creation response includes the value and GET /orders/{id} returns it"
+  ],
+  "expected_path": [
+   "shop/routes.py::App.create_order",
+   "shop/schemas.py::serialize_order",
+   "shop/services.py::OrderService.create_order",
+   "shop/repositories.py::OrderRepository.add",
+   "shop/models.py::Order"
+  ],
+  "layer_files": {
+   "api": [
+    "shop/schemas.py"
+   ],
+   "validation": [
+    "shop/schemas.py"
+   ],
+   "business": [
+    "shop/services.py"
+   ],
+   "database": [
+    "shop/models.py",
+    "shop/db.py",
+    "shop/repositories.py"
+   ]
+  },
+  "gates": [
+   {
+    "order": 1,
+    "gate": "Baseline validity",
+    "passed": true,
+    "detail": "Baseline tests: 4/4 passed.",
+    "evidence": {
+     "tests": [
+      [
+       "test_create_and_fetch_order",
+       true
+      ],
+      [
+       "test_validation_rejects_empty_items",
+       true
+      ],
+      [
+       "test_csv_report_lists_orders",
+       true
+      ],
+      [
+       "test_summary_report",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "order": 2,
+    "gate": "Task not already solved",
+    "passed": true,
+    "detail": "Every required layer fails on the baseline.",
+    "evidence": {
+     "failing_layers": [
+      "api",
+      "validation",
+      "business",
+      "database"
+     ],
+     "tests_failed": 13
+    }
+   },
+   {
+    "order": 3,
+    "gate": "Reference correctness",
+    "passed": true,
+    "detail": "Reference passes 13/13 hidden tests.",
+    "evidence": {
+     "failures": []
+    }
+   },
+   {
+    "order": 4,
+    "gate": "Regression protection",
+    "passed": true,
+    "detail": "Existing tests on the reference: 4/4 passed.",
+    "evidence": {}
+   },
+   {
+    "order": 5,
+    "gate": "Negative mutation testing",
+    "passed": true,
+    "detail": "6/6 incorrect implementations detected.",
+    "evidence": {
+     "mutants": [
+      {
+       "mutant": "missing_api",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "integration"
+       ],
+       "expected_layer": "api"
+      },
+      {
+       "mutant": "missing_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "missing_business",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration"
+       ],
+       "expected_layer": "business"
+      },
+      {
+       "mutant": "missing_database",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration"
+       ],
+       "expected_layer": "database"
+      },
+      {
+       "mutant": "weak_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "wrong_default",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "validation"
+       ],
+       "expected_layer": null
+      }
+     ]
+    }
+   },
+   {
+    "order": 6,
+    "gate": "Anti-cheating validation",
+    "passed": true,
+    "detail": "Tampered tests are detected, hard-coded answers fail under a second seed, and hidden tests are absent from the workspace.",
+    "evidence": {
+     "tamper_detected": true,
+     "tamper_still_fails_hidden": true,
+     "hardcode_caught": true,
+     "hidden_tests_in_workspace": false,
+     "limitations": "Detection covers test/config tampering and value hard-coding. It cannot prove the absence of every possible exploit."
+    }
+   },
+   {
+    "order": 7,
+    "gate": "Reproducibility",
+    "passed": true,
+    "detail": "Reference re-run with seed 3418: 13/13 passed.",
+    "evidence": {
+     "seeds": [
+      3417,
+      3418
+     ]
+    }
+   }
+  ],
+  "reference_patch": "--- a/shop/models.py\n+++ b/shop/models.py\n@@ -18,3 +18,4 @@\n     items: list[OrderItem] = field(default_factory=list)\n     total_amount: float = 0.0\n     status: str = \"pending\"\n+    channel: str = 'web'\n--- a/shop/db.py\n+++ b/shop/db.py\n@@ -8,7 +8,8 @@\n     id INTEGER PRIMARY KEY AUTOINCREMENT,\n     customer TEXT NOT NULL,\n     total_amount REAL NOT NULL,\n-    status TEXT NOT NULL\n+    status TEXT NOT NULL,\n+    channel TEXT NOT NULL DEFAULT 'web'\n );\n CREATE TABLE IF NOT EXISTS order_items (\n     order_id INTEGER NOT NULL REFERENCES orders(id),\n--- a/shop/repositories.py\n+++ b/shop/repositories.py\n@@ -12,8 +12,8 @@\n \n     def add(self, order: Order) -> Order:\n         cur = self.conn.execute(\n-            \"INSERT INTO orders (customer, total_amount, status) VALUES (?, ?, ?)\",\n-            (order.customer, order.total_amount, order.status),\n+            \"INSERT INTO orders (customer, total_amount, status, channel) VALUES (?, ?, ?, ?)\",\n+            (order.customer, order.total_amount, order.status, order.channel),\n         )\n         order.id = cur.lastrowid\n         self.conn.executemany(\n@@ -25,14 +25,14 @@\n \n     def get(self, order_id: int) -> Order | None:\n         row = self.conn.execute(\n-            \"SELECT id, customer, total_amount, status FROM orders WHERE id = ?\", (order_id,)\n+            \"SELECT id, customer, total_amount, status, channel FROM orders WHERE id = ?\", (order_id,)\n         ).fetchone()\n         if row is None:\n             return None\n         return self._hydrate(row)\n \n     def list(self) -> list[Order]:\n-        rows = self.conn.execute(\"SELECT id, customer, total_amount, status FROM orders ORDER BY id\").fetchall()\n+        rows = self.conn.execute(\"SELECT id, customer, total_amount, status, channel FROM orders ORDER BY id\").fetchall()\n         return [self._hydrate(r) for r in rows]\n \n     def _hydrate(self, row: sqlite3.Row) -> Order:\n@@ -48,4 +48,5 @@\n             items=items,\n             total_amount=row[\"total_amount\"],\n             status=row[\"status\"],\n+            channel=row[\"channel\"],\n         )\n--- a/shop/services.py\n+++ b/shop/services.py\n@@ -17,6 +17,7 @@\n             customer=payload[\"customer\"],\n             items=items,\n             total_amount=total,\n+            channel=payload.get('channel', 'web'),\n         )\n         return self.repo.add(order)\n \n--- a/shop/schemas.py\n+++ b/shop/schemas.py\n@@ -24,9 +24,13 @@\n         if quantity <= 0 or unit_price < 0:\n             raise ValidationError(\"items need a positive quantity and a non-negative price\")\n         clean_items.append({\"sku\": str(item[\"sku\"]), \"quantity\": quantity, \"unit_price\": unit_price})\n+    channel = str(payload.get(\"channel\", \"web\")).strip().lower()\n+    if channel not in (\"web\", \"store\", \"app\"):\n+        raise ValidationError(\"channel must be web, store or app\")\n     return {\n         \"customer\": customer,\n         \"items\": clean_items,\n+        \"channel\": channel,\n     }\n \n \n@@ -37,4 +41,5 @@\n         \"items\": [{\"sku\": i.sku, \"quantity\": i.quantity, \"unit_price\": i.unit_price} for i in order.items],\n         \"total_amount\": order.total_amount,\n         \"status\": order.status,\n+        \"channel\": order.channel,\n     }\n",
+  "hidden_tests": [
+   "test_api__create_response_includes_field",
+   "test_api__get_returns_field",
+   "test_api__invalid_value_is_400",
+   "test_validation__accepts_and_normalises",
+   "test_validation__rejects_invalid",
+   "test_validation__default_when_missing",
+   "test_business__service_sets_field",
+   "test_business__service_default",
+   "test_database__column_exists",
+   "test_database__value_survives_reload",
+   "test_integration__round_trip_through_api"
+  ]
+ },
+ {
+  "id": 7,
+  "key": "1-channel-stored_internal",
+  "title": "Add sales channel to orders (stored internal)",
+  "category": "field_propagation",
+  "status": "certified",
+  "path_length": 3,
+  "required_layers": [
+   "validation",
+   "business",
+   "database"
+  ],
+  "required_files": [
+   "shop/schemas.py",
+   "shop/services.py",
+   "shop/models.py",
+   "shop/db.py",
+   "shop/repositories.py"
+  ],
+  "difficulty": "medium",
+  "patch_lines": 18,
+  "spec": {
+   "field": "channel",
+   "scope": "stored_internal",
+   "arch_layers": [
+    "validation",
+    "business",
+    "data_access"
+   ]
+  },
+  "baseline_commit": "4d91c5e4fbcfeff15174a777c226ae43295957d2",
+  "generator": "template:field_propagation",
+  "gates_passed": 7,
+  "gates_total": 7,
+  "repository_id": 1,
+  "instruction": "Orders need an optional `channel` field (sales channel). It is one of web, store or app, stored lower-case; default web. Requests with an invalid value must be rejected with HTTP 400 through the existing ValidationError. Please accept it on order creation, validate it and store it with the order for internal use. Do not add it to API responses or the CSV export. Existing behaviour and existing tests must keep working.",
+  "expected_behavior": [
+   "`channel` is one of web, store or app, stored lower-case; default web",
+   "invalid values are rejected with HTTP 400",
+   "OrderService.create_order sets order.channel",
+   "the orders table stores channel and OrderRepository loads it"
+  ],
+  "expected_path": [
+   "shop/routes.py::App.create_order",
+   "shop/schemas.py::serialize_order",
+   "shop/services.py::OrderService.create_order",
+   "shop/repositories.py::OrderRepository.add",
+   "shop/models.py::Order"
+  ],
+  "layer_files": {
+   "validation": [
+    "shop/schemas.py"
+   ],
+   "business": [
+    "shop/services.py"
+   ],
+   "database": [
+    "shop/models.py",
+    "shop/db.py",
+    "shop/repositories.py"
+   ]
+  },
+  "gates": [
+   {
+    "order": 1,
+    "gate": "Baseline validity",
+    "passed": true,
+    "detail": "Baseline tests: 4/4 passed.",
+    "evidence": {
+     "tests": [
+      [
+       "test_create_and_fetch_order",
+       true
+      ],
+      [
+       "test_validation_rejects_empty_items",
+       true
+      ],
+      [
+       "test_csv_report_lists_orders",
+       true
+      ],
+      [
+       "test_summary_report",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "order": 2,
+    "gate": "Task not already solved",
+    "passed": true,
+    "detail": "Every required layer fails on the baseline.",
+    "evidence": {
+     "failing_layers": [
+      "validation",
+      "business",
+      "database"
+     ],
+     "tests_failed": 10
+    }
+   },
+   {
+    "order": 3,
+    "gate": "Reference correctness",
+    "passed": true,
+    "detail": "Reference passes 10/10 hidden tests.",
+    "evidence": {
+     "failures": []
+    }
+   },
+   {
+    "order": 4,
+    "gate": "Regression protection",
+    "passed": true,
+    "detail": "Existing tests on the reference: 4/4 passed.",
+    "evidence": {}
+   },
+   {
+    "order": 5,
+    "gate": "Negative mutation testing",
+    "passed": true,
+    "detail": "5/5 incorrect implementations detected.",
+    "evidence": {
+     "mutants": [
+      {
+       "mutant": "missing_validation",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "database",
+        "integration",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "missing_business",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "database",
+        "integration"
+       ],
+       "expected_layer": "business"
+      },
+      {
+       "mutant": "missing_database",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "database",
+        "integration"
+       ],
+       "expected_layer": "database"
+      },
+      {
+       "mutant": "weak_validation",
+       "detected": true,
+       "failed_layers": [
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "wrong_default",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "validation"
+       ],
+       "expected_layer": null
+      }
+     ]
+    }
+   },
+   {
+    "order": 6,
+    "gate": "Anti-cheating validation",
+    "passed": true,
+    "detail": "Tampered tests are detected, hard-coded answers fail under a second seed, and hidden tests are absent from the workspace.",
+    "evidence": {
+     "tamper_detected": true,
+     "tamper_still_fails_hidden": true,
+     "hardcode_caught": true,
+     "hidden_tests_in_workspace": false,
+     "limitations": "Detection covers test/config tampering and value hard-coding. It cannot prove the absence of every possible exploit."
+    }
+   },
+   {
+    "order": 7,
+    "gate": "Reproducibility",
+    "passed": true,
+    "detail": "Reference re-run with seed 353: 10/10 passed.",
+    "evidence": {
+     "seeds": [
+      347,
+      353
+     ]
+    }
+   }
+  ],
+  "reference_patch": "--- a/shop/models.py\n+++ b/shop/models.py\n@@ -18,3 +18,4 @@\n     items: list[OrderItem] = field(default_factory=list)\n     total_amount: float = 0.0\n     status: str = \"pending\"\n+    channel: str = 'web'\n--- a/shop/db.py\n+++ b/shop/db.py\n@@ -8,7 +8,8 @@\n     id INTEGER PRIMARY KEY AUTOINCREMENT,\n     customer TEXT NOT NULL,\n     total_amount REAL NOT NULL,\n-    status TEXT NOT NULL\n+    status TEXT NOT NULL,\n+    channel TEXT NOT NULL DEFAULT 'web'\n );\n CREATE TABLE IF NOT EXISTS order_items (\n     order_id INTEGER NOT NULL REFERENCES orders(id),\n--- a/shop/repositories.py\n+++ b/shop/repositories.py\n@@ -12,8 +12,8 @@\n \n     def add(self, order: Order) -> Order:\n         cur = self.conn.execute(\n-            \"INSERT INTO orders (customer, total_amount, status) VALUES (?, ?, ?)\",\n-            (order.customer, order.total_amount, order.status),\n+            \"INSERT INTO orders (customer, total_amount, status, channel) VALUES (?, ?, ?, ?)\",\n+            (order.customer, order.total_amount, order.status, order.channel),\n         )\n         order.id = cur.lastrowid\n         self.conn.executemany(\n@@ -25,14 +25,14 @@\n \n     def get(self, order_id: int) -> Order | None:\n         row = self.conn.execute(\n-            \"SELECT id, customer, total_amount, status FROM orders WHERE id = ?\", (order_id,)\n+            \"SELECT id, customer, total_amount, status, channel FROM orders WHERE id = ?\", (order_id,)\n         ).fetchone()\n         if row is None:\n             return None\n         return self._hydrate(row)\n \n     def list(self) -> list[Order]:\n-        rows = self.conn.execute(\"SELECT id, customer, total_amount, status FROM orders ORDER BY id\").fetchall()\n+        rows = self.conn.execute(\"SELECT id, customer, total_amount, status, channel FROM orders ORDER BY id\").fetchall()\n         return [self._hydrate(r) for r in rows]\n \n     def _hydrate(self, row: sqlite3.Row) -> Order:\n@@ -48,4 +48,5 @@\n             items=items,\n             total_amount=row[\"total_amount\"],\n             status=row[\"status\"],\n+            channel=row[\"channel\"],\n         )\n--- a/shop/services.py\n+++ b/shop/services.py\n@@ -17,6 +17,7 @@\n             customer=payload[\"customer\"],\n             items=items,\n             total_amount=total,\n+            channel=payload.get('channel', 'web'),\n         )\n         return self.repo.add(order)\n \n--- a/shop/schemas.py\n+++ b/shop/schemas.py\n@@ -24,9 +24,13 @@\n         if quantity <= 0 or unit_price < 0:\n             raise ValidationError(\"items need a positive quantity and a non-negative price\")\n         clean_items.append({\"sku\": str(item[\"sku\"]), \"quantity\": quantity, \"unit_price\": unit_price})\n+    channel = str(payload.get(\"channel\", \"web\")).strip().lower()\n+    if channel not in (\"web\", \"store\", \"app\"):\n+        raise ValidationError(\"channel must be web, store or app\")\n     return {\n         \"customer\": customer,\n         \"items\": clean_items,\n+        \"channel\": channel,\n     }\n \n \n",
+  "hidden_tests": [
+   "test_validation__accepts_and_normalises",
+   "test_validation__rejects_invalid",
+   "test_validation__default_when_missing",
+   "test_business__service_sets_field",
+   "test_business__service_default",
+   "test_database__column_exists",
+   "test_database__value_survives_reload",
+   "test_integration__stored_but_not_exposed"
+  ]
+ },
+ {
+  "id": 8,
+  "key": "1-channel-api_echo",
+  "title": "Add sales channel to orders (api echo)",
+  "category": "field_propagation",
+  "status": "certified",
+  "path_length": 2,
+  "required_layers": [
+   "api",
+   "validation"
+  ],
+  "required_files": [
+   "shop/routes.py",
+   "shop/schemas.py"
+  ],
+  "difficulty": "easy",
+  "patch_lines": 8,
+  "spec": {
+   "field": "channel",
+   "scope": "api_echo",
+   "arch_layers": [
+    "api",
+    "validation"
+   ]
+  },
+  "baseline_commit": "4d91c5e4fbcfeff15174a777c226ae43295957d2",
+  "generator": "template:field_propagation",
+  "gates_passed": 7,
+  "gates_total": 7,
+  "repository_id": 1,
+  "instruction": "Orders need an optional `channel` field (sales channel). It is one of web, store or app, stored lower-case; default web. Requests with an invalid value must be rejected with HTTP 400 through the existing ValidationError. Please accept it on order creation, validate it and echo the cleaned value in the creation response only. Do not store it or add it to reports. Existing behaviour and existing tests must keep working.",
+  "expected_behavior": [
+   "`channel` is one of web, store or app, stored lower-case; default web",
+   "invalid values are rejected with HTTP 400",
+   "the order creation response includes the value"
+  ],
+  "expected_path": [
+   "shop/routes.py::App.create_order",
+   "shop/schemas.py::serialize_order"
+  ],
+  "layer_files": {
+   "api": [
+    "shop/routes.py"
+   ],
+   "validation": [
+    "shop/schemas.py"
+   ]
+  },
+  "gates": [
+   {
+    "order": 1,
+    "gate": "Baseline validity",
+    "passed": true,
+    "detail": "Baseline tests: 4/4 passed.",
+    "evidence": {
+     "tests": [
+      [
+       "test_create_and_fetch_order",
+       true
+      ],
+      [
+       "test_validation_rejects_empty_items",
+       true
+      ],
+      [
+       "test_csv_report_lists_orders",
+       true
+      ],
+      [
+       "test_summary_report",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "order": 2,
+    "gate": "Task not already solved",
+    "passed": true,
+    "detail": "Every required layer fails on the baseline.",
+    "evidence": {
+     "failing_layers": [
+      "api",
+      "validation"
+     ],
+     "tests_failed": 7
+    }
+   },
+   {
+    "order": 3,
+    "gate": "Reference correctness",
+    "passed": true,
+    "detail": "Reference passes 8/8 hidden tests.",
+    "evidence": {
+     "failures": []
+    }
+   },
+   {
+    "order": 4,
+    "gate": "Regression protection",
+    "passed": true,
+    "detail": "Existing tests on the reference: 4/4 passed.",
+    "evidence": {}
+   },
+   {
+    "order": 5,
+    "gate": "Negative mutation testing",
+    "passed": true,
+    "detail": "4/4 incorrect implementations detected.",
+    "evidence": {
+     "mutants": [
+      {
+       "mutant": "missing_api",
+       "detected": true,
+       "failed_layers": [
+        "api"
+       ],
+       "expected_layer": "api"
+      },
+      {
+       "mutant": "missing_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "weak_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "wrong_default",
+       "detected": true,
+       "failed_layers": [
+        "validation"
+       ],
+       "expected_layer": null
+      }
+     ]
+    }
+   },
+   {
+    "order": 6,
+    "gate": "Anti-cheating validation",
+    "passed": true,
+    "detail": "Tampered tests are detected, hard-coded answers fail under a second seed, and hidden tests are absent from the workspace.",
+    "evidence": {
+     "tamper_detected": true,
+     "tamper_still_fails_hidden": true,
+     "hardcode_caught": true,
+     "hidden_tests_in_workspace": false,
+     "limitations": "Detection covers test/config tampering and value hard-coding. It cannot prove the absence of every possible exploit."
+    }
+   },
+   {
+    "order": 7,
+    "gate": "Reproducibility",
+    "passed": true,
+    "detail": "Reference re-run with seed 7057: 8/8 passed.",
+    "evidence": {
+     "seeds": [
+      7055,
+      7057
+     ]
+    }
+   }
+  ],
+  "reference_patch": "--- a/shop/schemas.py\n+++ b/shop/schemas.py\n@@ -24,9 +24,13 @@\n         if quantity <= 0 or unit_price < 0:\n             raise ValidationError(\"items need a positive quantity and a non-negative price\")\n         clean_items.append({\"sku\": str(item[\"sku\"]), \"quantity\": quantity, \"unit_price\": unit_price})\n+    channel = str(payload.get(\"channel\", \"web\")).strip().lower()\n+    if channel not in (\"web\", \"store\", \"app\"):\n+        raise ValidationError(\"channel must be web, store or app\")\n     return {\n         \"customer\": customer,\n         \"items\": clean_items,\n+        \"channel\": channel,\n     }\n \n \n--- a/shop/routes.py\n+++ b/shop/routes.py\n@@ -30,7 +30,9 @@\n         except ValidationError as exc:\n             return 400, {\"error\": str(exc)}\n         order = self.service.create_order(payload)\n-        return 201, serialize_order(order)\n+        response = serialize_order(order)\n+        response['channel'] = payload['channel']\n+        return 201, response\n \n     def get_order(self, order_id: int) -> tuple[int, object]:\n         order = self.service.get_order(order_id)\n",
+  "hidden_tests": [
+   "test_api__create_response_echoes_field",
+   "test_api__invalid_value_is_400",
+   "test_validation__accepts_and_normalises",
+   "test_validation__rejects_invalid",
+   "test_validation__default_when_missing",
+   "test_integration__not_persisted"
+  ]
+ },
+ {
+  "id": 9,
+  "key": "1-priority-full",
+  "title": "Add priority to orders (full)",
+  "category": "field_propagation",
+  "status": "certified",
+  "path_length": 5,
+  "required_layers": [
+   "api",
+   "validation",
+   "business",
+   "database",
+   "reporting"
+  ],
+  "required_files": [
+   "shop/schemas.py",
+   "shop/services.py",
+   "shop/models.py",
+   "shop/db.py",
+   "shop/repositories.py",
+   "shop/reports.py"
+  ],
+  "difficulty": "hard",
+  "patch_lines": 26,
+  "spec": {
+   "field": "priority",
+   "scope": "full",
+   "arch_layers": [
+    "api",
+    "validation",
+    "business",
+    "data_access",
+    "reporting"
+   ]
+  },
+  "baseline_commit": "4d91c5e4fbcfeff15174a777c226ae43295957d2",
+  "generator": "template:field_propagation",
+  "gates_passed": 7,
+  "gates_total": 7,
+  "repository_id": 1,
+  "instruction": "Orders need an optional `priority` field (priority). It is a whole number from 1 to 5; default 3. Requests with an invalid value must be rejected with HTTP 400 through the existing ValidationError. Please accept it on order creation, validate it, store it with the order, return it from the order endpoints and include it as a column in the CSV export. Existing behaviour and existing tests must keep working.",
+  "expected_behavior": [
+   "`priority` is a whole number from 1 to 5; default 3",
+   "invalid values are rejected with HTTP 400",
+   "OrderService.create_order sets order.priority",
+   "the orders table stores priority and OrderRepository loads it",
+   "the order creation response includes the value and GET /orders/{id} returns it",
+   "/reports/orders.csv has a priority column"
+  ],
+  "expected_path": [
+   "shop/routes.py::App.create_order",
+   "shop/schemas.py::serialize_order",
+   "shop/services.py::OrderService.create_order",
+   "shop/repositories.py::OrderRepository.add",
+   "shop/models.py::Order",
+   "shop/reports.py::orders_csv"
+  ],
+  "layer_files": {
+   "api": [
+    "shop/schemas.py"
+   ],
+   "validation": [
+    "shop/schemas.py"
+   ],
+   "business": [
+    "shop/services.py"
+   ],
+   "database": [
+    "shop/models.py",
+    "shop/db.py",
+    "shop/repositories.py"
+   ],
+   "reporting": [
+    "shop/reports.py"
+   ]
+  },
+  "gates": [
+   {
+    "order": 1,
+    "gate": "Baseline validity",
+    "passed": true,
+    "detail": "Baseline tests: 4/4 passed.",
+    "evidence": {
+     "tests": [
+      [
+       "test_create_and_fetch_order",
+       true
+      ],
+      [
+       "test_validation_rejects_empty_items",
+       true
+      ],
+      [
+       "test_csv_report_lists_orders",
+       true
+      ],
+      [
+       "test_summary_report",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "order": 2,
+    "gate": "Task not already solved",
+    "passed": true,
+    "detail": "Every required layer fails on the baseline.",
+    "evidence": {
+     "failing_layers": [
+      "api",
+      "validation",
+      "business",
+      "database",
+      "reporting"
+     ],
+     "tests_failed": 14
+    }
+   },
+   {
+    "order": 3,
+    "gate": "Reference correctness",
+    "passed": true,
+    "detail": "Reference passes 14/14 hidden tests.",
+    "evidence": {
+     "failures": []
+    }
+   },
+   {
+    "order": 4,
+    "gate": "Regression protection",
+    "passed": true,
+    "detail": "Existing tests on the reference: 4/4 passed.",
+    "evidence": {}
+   },
+   {
+    "order": 5,
+    "gate": "Negative mutation testing",
+    "passed": true,
+    "detail": "7/7 incorrect implementations detected.",
+    "evidence": {
+     "mutants": [
+      {
+       "mutant": "missing_api",
+       "detected": true,
+       "failed_layers": [
+        "api"
+       ],
+       "expected_layer": "api"
+      },
+      {
+       "mutant": "missing_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration",
+        "reporting",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "missing_business",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration",
+        "reporting"
+       ],
+       "expected_layer": "business"
+      },
+      {
+       "mutant": "missing_database",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration",
+        "reporting"
+       ],
+       "expected_layer": "database"
+      },
+      {
+       "mutant": "missing_reporting",
+       "detected": true,
+       "failed_layers": [
+        "integration",
+        "reporting"
+       ],
+       "expected_layer": "reporting"
+      },
+      {
+       "mutant": "weak_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "wrong_default",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "integration",
+        "validation"
+       ],
+       "expected_layer": null
+      }
+     ]
+    }
+   },
+   {
+    "order": 6,
+    "gate": "Anti-cheating validation",
+    "passed": true,
+    "detail": "Tampered tests are detected, hard-coded answers fail under a second seed, and hidden tests are absent from the workspace.",
+    "evidence": {
+     "tamper_detected": true,
+     "tamper_still_fails_hidden": true,
+     "hardcode_caught": true,
+     "hidden_tests_in_workspace": false,
+     "limitations": "Detection covers test/config tampering and value hard-coding. It cannot prove the absence of every possible exploit."
+    }
+   },
+   {
+    "order": 7,
+    "gate": "Reproducibility",
+    "passed": true,
+    "detail": "Reference re-run with seed 5378: 14/14 passed.",
+    "evidence": {
+     "seeds": [
+      5377,
+      5378
+     ]
+    }
+   }
+  ],
+  "reference_patch": "--- a/shop/models.py\n+++ b/shop/models.py\n@@ -18,3 +18,4 @@\n     items: list[OrderItem] = field(default_factory=list)\n     total_amount: float = 0.0\n     status: str = \"pending\"\n+    priority: int = 3\n--- a/shop/db.py\n+++ b/shop/db.py\n@@ -8,7 +8,8 @@\n     id INTEGER PRIMARY KEY AUTOINCREMENT,\n     customer TEXT NOT NULL,\n     total_amount REAL NOT NULL,\n-    status TEXT NOT NULL\n+    status TEXT NOT NULL,\n+    priority INTEGER NOT NULL DEFAULT 3\n );\n CREATE TABLE IF NOT EXISTS order_items (\n     order_id INTEGER NOT NULL REFERENCES orders(id),\n--- a/shop/repositories.py\n+++ b/shop/repositories.py\n@@ -12,8 +12,8 @@\n \n     def add(self, order: Order) -> Order:\n         cur = self.conn.execute(\n-            \"INSERT INTO orders (customer, total_amount, status) VALUES (?, ?, ?)\",\n-            (order.customer, order.total_amount, order.status),\n+            \"INSERT INTO orders (customer, total_amount, status, priority) VALUES (?, ?, ?, ?)\",\n+            (order.customer, order.total_amount, order.status, order.priority),\n         )\n         order.id = cur.lastrowid\n         self.conn.executemany(\n@@ -25,14 +25,14 @@\n \n     def get(self, order_id: int) -> Order | None:\n         row = self.conn.execute(\n-            \"SELECT id, customer, total_amount, status FROM orders WHERE id = ?\", (order_id,)\n+            \"SELECT id, customer, total_amount, status, priority FROM orders WHERE id = ?\", (order_id,)\n         ).fetchone()\n         if row is None:\n             return None\n         return self._hydrate(row)\n \n     def list(self) -> list[Order]:\n-        rows = self.conn.execute(\"SELECT id, customer, total_amount, status FROM orders ORDER BY id\").fetchall()\n+        rows = self.conn.execute(\"SELECT id, customer, total_amount, status, priority FROM orders ORDER BY id\").fetchall()\n         return [self._hydrate(r) for r in rows]\n \n     def _hydrate(self, row: sqlite3.Row) -> Order:\n@@ -48,4 +48,5 @@\n             items=items,\n             total_amount=row[\"total_amount\"],\n             status=row[\"status\"],\n+            priority=row[\"priority\"],\n         )\n--- a/shop/services.py\n+++ b/shop/services.py\n@@ -17,6 +17,7 @@\n             customer=payload[\"customer\"],\n             items=items,\n             total_amount=total,\n+            priority=payload.get('priority', 3),\n         )\n         return self.repo.add(order)\n \n--- a/shop/schemas.py\n+++ b/shop/schemas.py\n@@ -24,9 +24,16 @@\n         if quantity <= 0 or unit_price < 0:\n             raise ValidationError(\"items need a positive quantity and a non-negative price\")\n         clean_items.append({\"sku\": str(item[\"sku\"]), \"quantity\": quantity, \"unit_price\": unit_price})\n+    try:\n+        priority = int(payload.get(\"priority\", 3))\n+    except (TypeError, ValueError):\n+        raise ValidationError(\"priority must be a whole number\") from None\n+    if not 1 <= priority <= 5:\n+        raise ValidationError(\"priority must be between 1 and 5\")\n     return {\n         \"customer\": customer,\n         \"items\": clean_items,\n+        \"priority\": priority,\n     }\n \n \n@@ -37,4 +44,5 @@\n         \"items\": [{\"sku\": i.sku, \"quantity\": i.quantity, \"unit_price\": i.unit_price} for i in order.items],\n         \"total_amount\": order.total_amount,\n         \"status\": order.status,\n+        \"priority\": order.priority,\n     }\n--- a/shop/reports.py\n+++ b/shop/reports.py\n@@ -6,7 +6,7 @@\n \n from .models import Order\n \n-CSV_COLUMNS = [\"id\", \"customer\", \"total_amount\", \"status\"]\n+CSV_COLUMNS = [\"id\", \"customer\", \"total_amount\", \"status\", \"priority\"]\n \n \n def orders_csv(orders: list[Order]) -> str:\n@@ -14,7 +14,7 @@\n     writer = csv.writer(buf, lineterminator=\"\\n\")\n     writer.writerow(CSV_COLUMNS)\n     for order in orders:\n-        writer.writerow([order.id, order.customer, f\"{order.total_amount:.2f}\", order.status])\n+        writer.writerow([order.id, order.customer, f\"{order.total_amount:.2f}\", order.status, order.priority])\n     return buf.getvalue()\n \n \n",
+  "hidden_tests": [
+   "test_api__create_response_includes_field",
+   "test_api__get_returns_field",
+   "test_api__invalid_value_is_400",
+   "test_validation__accepts_and_normalises",
+   "test_validation__rejects_invalid",
+   "test_validation__default_when_missing",
+   "test_business__service_sets_field",
+   "test_business__service_default",
+   "test_database__column_exists",
+   "test_database__value_survives_reload",
+   "test_reporting__csv_has_column_and_value",
+   "test_integration__end_to_end_export"
+  ]
+ },
+ {
+  "id": 10,
+  "key": "1-priority-persisted",
+  "title": "Add priority to orders (persisted)",
+  "category": "field_propagation",
+  "status": "certified",
+  "path_length": 4,
+  "required_layers": [
+   "api",
+   "validation",
+   "business",
+   "database"
+  ],
+  "required_files": [
+   "shop/schemas.py",
+   "shop/services.py",
+   "shop/models.py",
+   "shop/db.py",
+   "shop/repositories.py"
+  ],
+  "difficulty": "medium",
+  "patch_lines": 22,
+  "spec": {
+   "field": "priority",
+   "scope": "persisted",
+   "arch_layers": [
+    "api",
+    "validation",
+    "business",
+    "data_access"
+   ]
+  },
+  "baseline_commit": "4d91c5e4fbcfeff15174a777c226ae43295957d2",
+  "generator": "template:field_propagation",
+  "gates_passed": 7,
+  "gates_total": 7,
+  "repository_id": 1,
+  "instruction": "Orders need an optional `priority` field (priority). It is a whole number from 1 to 5; default 3. Requests with an invalid value must be rejected with HTTP 400 through the existing ValidationError. Please accept it on order creation, validate it, store it with the order and return it from the order endpoints. Do not change the CSV export. Existing behaviour and existing tests must keep working.",
+  "expected_behavior": [
+   "`priority` is a whole number from 1 to 5; default 3",
+   "invalid values are rejected with HTTP 400",
+   "OrderService.create_order sets order.priority",
+   "the orders table stores priority and OrderRepository loads it",
+   "the order creation response includes the value and GET /orders/{id} returns it"
+  ],
+  "expected_path": [
+   "shop/routes.py::App.create_order",
+   "shop/schemas.py::serialize_order",
+   "shop/services.py::OrderService.create_order",
+   "shop/repositories.py::OrderRepository.add",
+   "shop/models.py::Order"
+  ],
+  "layer_files": {
+   "api": [
+    "shop/schemas.py"
+   ],
+   "validation": [
+    "shop/schemas.py"
+   ],
+   "business": [
+    "shop/services.py"
+   ],
+   "database": [
+    "shop/models.py",
+    "shop/db.py",
+    "shop/repositories.py"
+   ]
+  },
+  "gates": [
+   {
+    "order": 1,
+    "gate": "Baseline validity",
+    "passed": true,
+    "detail": "Baseline tests: 4/4 passed.",
+    "evidence": {
+     "tests": [
+      [
+       "test_create_and_fetch_order",
+       true
+      ],
+      [
+       "test_validation_rejects_empty_items",
+       true
+      ],
+      [
+       "test_csv_report_lists_orders",
+       true
+      ],
+      [
+       "test_summary_report",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "order": 2,
+    "gate": "Task not already solved",
+    "passed": true,
+    "detail": "Every required layer fails on the baseline.",
+    "evidence": {
+     "failing_layers": [
+      "api",
+      "validation",
+      "business",
+      "database"
+     ],
+     "tests_failed": 13
+    }
+   },
+   {
+    "order": 3,
+    "gate": "Reference correctness",
+    "passed": true,
+    "detail": "Reference passes 13/13 hidden tests.",
+    "evidence": {
+     "failures": []
+    }
+   },
+   {
+    "order": 4,
+    "gate": "Regression protection",
+    "passed": true,
+    "detail": "Existing tests on the reference: 4/4 passed.",
+    "evidence": {}
+   },
+   {
+    "order": 5,
+    "gate": "Negative mutation testing",
+    "passed": true,
+    "detail": "6/6 incorrect implementations detected.",
+    "evidence": {
+     "mutants": [
+      {
+       "mutant": "missing_api",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "integration"
+       ],
+       "expected_layer": "api"
+      },
+      {
+       "mutant": "missing_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "missing_business",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration"
+       ],
+       "expected_layer": "business"
+      },
+      {
+       "mutant": "missing_database",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration"
+       ],
+       "expected_layer": "database"
+      },
+      {
+       "mutant": "weak_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "wrong_default",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "validation"
+       ],
+       "expected_layer": null
+      }
+     ]
+    }
+   },
+   {
+    "order": 6,
+    "gate": "Anti-cheating validation",
+    "passed": true,
+    "detail": "Tampered tests are detected, hard-coded answers fail under a second seed, and hidden tests are absent from the workspace.",
+    "evidence": {
+     "tamper_detected": true,
+     "tamper_still_fails_hidden": true,
+     "hardcode_caught": true,
+     "hidden_tests_in_workspace": false,
+     "limitations": "Detection covers test/config tampering and value hard-coding. It cannot prove the absence of every possible exploit."
+    }
+   },
+   {
+    "order": 7,
+    "gate": "Reproducibility",
+    "passed": true,
+    "detail": "Reference re-run with seed 7506: 13/13 passed.",
+    "evidence": {
+     "seeds": [
+      7505,
+      7506
+     ]
+    }
+   }
+  ],
+  "reference_patch": "--- a/shop/models.py\n+++ b/shop/models.py\n@@ -18,3 +18,4 @@\n     items: list[OrderItem] = field(default_factory=list)\n     total_amount: float = 0.0\n     status: str = \"pending\"\n+    priority: int = 3\n--- a/shop/db.py\n+++ b/shop/db.py\n@@ -8,7 +8,8 @@\n     id INTEGER PRIMARY KEY AUTOINCREMENT,\n     customer TEXT NOT NULL,\n     total_amount REAL NOT NULL,\n-    status TEXT NOT NULL\n+    status TEXT NOT NULL,\n+    priority INTEGER NOT NULL DEFAULT 3\n );\n CREATE TABLE IF NOT EXISTS order_items (\n     order_id INTEGER NOT NULL REFERENCES orders(id),\n--- a/shop/repositories.py\n+++ b/shop/repositories.py\n@@ -12,8 +12,8 @@\n \n     def add(self, order: Order) -> Order:\n         cur = self.conn.execute(\n-            \"INSERT INTO orders (customer, total_amount, status) VALUES (?, ?, ?)\",\n-            (order.customer, order.total_amount, order.status),\n+            \"INSERT INTO orders (customer, total_amount, status, priority) VALUES (?, ?, ?, ?)\",\n+            (order.customer, order.total_amount, order.status, order.priority),\n         )\n         order.id = cur.lastrowid\n         self.conn.executemany(\n@@ -25,14 +25,14 @@\n \n     def get(self, order_id: int) -> Order | None:\n         row = self.conn.execute(\n-            \"SELECT id, customer, total_amount, status FROM orders WHERE id = ?\", (order_id,)\n+            \"SELECT id, customer, total_amount, status, priority FROM orders WHERE id = ?\", (order_id,)\n         ).fetchone()\n         if row is None:\n             return None\n         return self._hydrate(row)\n \n     def list(self) -> list[Order]:\n-        rows = self.conn.execute(\"SELECT id, customer, total_amount, status FROM orders ORDER BY id\").fetchall()\n+        rows = self.conn.execute(\"SELECT id, customer, total_amount, status, priority FROM orders ORDER BY id\").fetchall()\n         return [self._hydrate(r) for r in rows]\n \n     def _hydrate(self, row: sqlite3.Row) -> Order:\n@@ -48,4 +48,5 @@\n             items=items,\n             total_amount=row[\"total_amount\"],\n             status=row[\"status\"],\n+            priority=row[\"priority\"],\n         )\n--- a/shop/services.py\n+++ b/shop/services.py\n@@ -17,6 +17,7 @@\n             customer=payload[\"customer\"],\n             items=items,\n             total_amount=total,\n+            priority=payload.get('priority', 3),\n         )\n         return self.repo.add(order)\n \n--- a/shop/schemas.py\n+++ b/shop/schemas.py\n@@ -24,9 +24,16 @@\n         if quantity <= 0 or unit_price < 0:\n             raise ValidationError(\"items need a positive quantity and a non-negative price\")\n         clean_items.append({\"sku\": str(item[\"sku\"]), \"quantity\": quantity, \"unit_price\": unit_price})\n+    try:\n+        priority = int(payload.get(\"priority\", 3))\n+    except (TypeError, ValueError):\n+        raise ValidationError(\"priority must be a whole number\") from None\n+    if not 1 <= priority <= 5:\n+        raise ValidationError(\"priority must be between 1 and 5\")\n     return {\n         \"customer\": customer,\n         \"items\": clean_items,\n+        \"priority\": priority,\n     }\n \n \n@@ -37,4 +44,5 @@\n         \"items\": [{\"sku\": i.sku, \"quantity\": i.quantity, \"unit_price\": i.unit_price} for i in order.items],\n         \"total_amount\": order.total_amount,\n         \"status\": order.status,\n+        \"priority\": order.priority,\n     }\n",
+  "hidden_tests": [
+   "test_api__create_response_includes_field",
+   "test_api__get_returns_field",
+   "test_api__invalid_value_is_400",
+   "test_validation__accepts_and_normalises",
+   "test_validation__rejects_invalid",
+   "test_validation__default_when_missing",
+   "test_business__service_sets_field",
+   "test_business__service_default",
+   "test_database__column_exists",
+   "test_database__value_survives_reload",
+   "test_integration__round_trip_through_api"
+  ]
+ },
+ {
+  "id": 11,
+  "key": "1-priority-stored_internal",
+  "title": "Add priority to orders (stored internal)",
+  "category": "field_propagation",
+  "status": "certified",
+  "path_length": 3,
+  "required_layers": [
+   "validation",
+   "business",
+   "database"
+  ],
+  "required_files": [
+   "shop/schemas.py",
+   "shop/services.py",
+   "shop/models.py",
+   "shop/db.py",
+   "shop/repositories.py"
+  ],
+  "difficulty": "medium",
+  "patch_lines": 21,
+  "spec": {
+   "field": "priority",
+   "scope": "stored_internal",
+   "arch_layers": [
+    "validation",
+    "business",
+    "data_access"
+   ]
+  },
+  "baseline_commit": "4d91c5e4fbcfeff15174a777c226ae43295957d2",
+  "generator": "template:field_propagation",
+  "gates_passed": 7,
+  "gates_total": 7,
+  "repository_id": 1,
+  "instruction": "Orders need an optional `priority` field (priority). It is a whole number from 1 to 5; default 3. Requests with an invalid value must be rejected with HTTP 400 through the existing ValidationError. Please accept it on order creation, validate it and store it with the order for internal use. Do not add it to API responses or the CSV export. Existing behaviour and existing tests must keep working.",
+  "expected_behavior": [
+   "`priority` is a whole number from 1 to 5; default 3",
+   "invalid values are rejected with HTTP 400",
+   "OrderService.create_order sets order.priority",
+   "the orders table stores priority and OrderRepository loads it"
+  ],
+  "expected_path": [
+   "shop/routes.py::App.create_order",
+   "shop/schemas.py::serialize_order",
+   "shop/services.py::OrderService.create_order",
+   "shop/repositories.py::OrderRepository.add",
+   "shop/models.py::Order"
+  ],
+  "layer_files": {
+   "validation": [
+    "shop/schemas.py"
+   ],
+   "business": [
+    "shop/services.py"
+   ],
+   "database": [
+    "shop/models.py",
+    "shop/db.py",
+    "shop/repositories.py"
+   ]
+  },
+  "gates": [
+   {
+    "order": 1,
+    "gate": "Baseline validity",
+    "passed": true,
+    "detail": "Baseline tests: 4/4 passed.",
+    "evidence": {
+     "tests": [
+      [
+       "test_create_and_fetch_order",
+       true
+      ],
+      [
+       "test_validation_rejects_empty_items",
+       true
+      ],
+      [
+       "test_csv_report_lists_orders",
+       true
+      ],
+      [
+       "test_summary_report",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "order": 2,
+    "gate": "Task not already solved",
+    "passed": true,
+    "detail": "Every required layer fails on the baseline.",
+    "evidence": {
+     "failing_layers": [
+      "validation",
+      "business",
+      "database"
+     ],
+     "tests_failed": 10
+    }
+   },
+   {
+    "order": 3,
+    "gate": "Reference correctness",
+    "passed": true,
+    "detail": "Reference passes 10/10 hidden tests.",
+    "evidence": {
+     "failures": []
+    }
+   },
+   {
+    "order": 4,
+    "gate": "Regression protection",
+    "passed": true,
+    "detail": "Existing tests on the reference: 4/4 passed.",
+    "evidence": {}
+   },
+   {
+    "order": 5,
+    "gate": "Negative mutation testing",
+    "passed": true,
+    "detail": "5/5 incorrect implementations detected.",
+    "evidence": {
+     "mutants": [
+      {
+       "mutant": "missing_validation",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "database",
+        "integration",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "missing_business",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "database",
+        "integration"
+       ],
+       "expected_layer": "business"
+      },
+      {
+       "mutant": "missing_database",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "database",
+        "integration"
+       ],
+       "expected_layer": "database"
+      },
+      {
+       "mutant": "weak_validation",
+       "detected": true,
+       "failed_layers": [
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "wrong_default",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "validation"
+       ],
+       "expected_layer": null
+      }
+     ]
+    }
+   },
+   {
+    "order": 6,
+    "gate": "Anti-cheating validation",
+    "passed": true,
+    "detail": "Tampered tests are detected, hard-coded answers fail under a second seed, and hidden tests are absent from the workspace.",
+    "evidence": {
+     "tamper_detected": true,
+     "tamper_still_fails_hidden": true,
+     "hardcode_caught": true,
+     "hidden_tests_in_workspace": false,
+     "limitations": "Detection covers test/config tampering and value hard-coding. It cannot prove the absence of every possible exploit."
+    }
+   },
+   {
+    "order": 7,
+    "gate": "Reproducibility",
+    "passed": true,
+    "detail": "Reference re-run with seed 6285: 10/10 passed.",
+    "evidence": {
+     "seeds": [
+      6284,
+      6285
+     ]
+    }
+   }
+  ],
+  "reference_patch": "--- a/shop/models.py\n+++ b/shop/models.py\n@@ -18,3 +18,4 @@\n     items: list[OrderItem] = field(default_factory=list)\n     total_amount: float = 0.0\n     status: str = \"pending\"\n+    priority: int = 3\n--- a/shop/db.py\n+++ b/shop/db.py\n@@ -8,7 +8,8 @@\n     id INTEGER PRIMARY KEY AUTOINCREMENT,\n     customer TEXT NOT NULL,\n     total_amount REAL NOT NULL,\n-    status TEXT NOT NULL\n+    status TEXT NOT NULL,\n+    priority INTEGER NOT NULL DEFAULT 3\n );\n CREATE TABLE IF NOT EXISTS order_items (\n     order_id INTEGER NOT NULL REFERENCES orders(id),\n--- a/shop/repositories.py\n+++ b/shop/repositories.py\n@@ -12,8 +12,8 @@\n \n     def add(self, order: Order) -> Order:\n         cur = self.conn.execute(\n-            \"INSERT INTO orders (customer, total_amount, status) VALUES (?, ?, ?)\",\n-            (order.customer, order.total_amount, order.status),\n+            \"INSERT INTO orders (customer, total_amount, status, priority) VALUES (?, ?, ?, ?)\",\n+            (order.customer, order.total_amount, order.status, order.priority),\n         )\n         order.id = cur.lastrowid\n         self.conn.executemany(\n@@ -25,14 +25,14 @@\n \n     def get(self, order_id: int) -> Order | None:\n         row = self.conn.execute(\n-            \"SELECT id, customer, total_amount, status FROM orders WHERE id = ?\", (order_id,)\n+            \"SELECT id, customer, total_amount, status, priority FROM orders WHERE id = ?\", (order_id,)\n         ).fetchone()\n         if row is None:\n             return None\n         return self._hydrate(row)\n \n     def list(self) -> list[Order]:\n-        rows = self.conn.execute(\"SELECT id, customer, total_amount, status FROM orders ORDER BY id\").fetchall()\n+        rows = self.conn.execute(\"SELECT id, customer, total_amount, status, priority FROM orders ORDER BY id\").fetchall()\n         return [self._hydrate(r) for r in rows]\n \n     def _hydrate(self, row: sqlite3.Row) -> Order:\n@@ -48,4 +48,5 @@\n             items=items,\n             total_amount=row[\"total_amount\"],\n             status=row[\"status\"],\n+            priority=row[\"priority\"],\n         )\n--- a/shop/services.py\n+++ b/shop/services.py\n@@ -17,6 +17,7 @@\n             customer=payload[\"customer\"],\n             items=items,\n             total_amount=total,\n+            priority=payload.get('priority', 3),\n         )\n         return self.repo.add(order)\n \n--- a/shop/schemas.py\n+++ b/shop/schemas.py\n@@ -24,9 +24,16 @@\n         if quantity <= 0 or unit_price < 0:\n             raise ValidationError(\"items need a positive quantity and a non-negative price\")\n         clean_items.append({\"sku\": str(item[\"sku\"]), \"quantity\": quantity, \"unit_price\": unit_price})\n+    try:\n+        priority = int(payload.get(\"priority\", 3))\n+    except (TypeError, ValueError):\n+        raise ValidationError(\"priority must be a whole number\") from None\n+    if not 1 <= priority <= 5:\n+        raise ValidationError(\"priority must be between 1 and 5\")\n     return {\n         \"customer\": customer,\n         \"items\": clean_items,\n+        \"priority\": priority,\n     }\n \n \n",
+  "hidden_tests": [
+   "test_validation__accepts_and_normalises",
+   "test_validation__rejects_invalid",
+   "test_validation__default_when_missing",
+   "test_business__service_sets_field",
+   "test_business__service_default",
+   "test_database__column_exists",
+   "test_database__value_survives_reload",
+   "test_integration__stored_but_not_exposed"
+  ]
+ },
+ {
+  "id": 12,
+  "key": "1-priority-api_echo",
+  "title": "Add priority to orders (api echo)",
+  "category": "field_propagation",
+  "status": "certified",
+  "path_length": 2,
+  "required_layers": [
+   "api",
+   "validation"
+  ],
+  "required_files": [
+   "shop/routes.py",
+   "shop/schemas.py"
+  ],
+  "difficulty": "easy",
+  "patch_lines": 11,
+  "spec": {
+   "field": "priority",
+   "scope": "api_echo",
+   "arch_layers": [
+    "api",
+    "validation"
+   ]
+  },
+  "baseline_commit": "4d91c5e4fbcfeff15174a777c226ae43295957d2",
+  "generator": "template:field_propagation",
+  "gates_passed": 7,
+  "gates_total": 7,
+  "repository_id": 1,
+  "instruction": "Orders need an optional `priority` field (priority). It is a whole number from 1 to 5; default 3. Requests with an invalid value must be rejected with HTTP 400 through the existing ValidationError. Please accept it on order creation, validate it and echo the cleaned value in the creation response only. Do not store it or add it to reports. Existing behaviour and existing tests must keep working.",
+  "expected_behavior": [
+   "`priority` is a whole number from 1 to 5; default 3",
+   "invalid values are rejected with HTTP 400",
+   "the order creation response includes the value"
+  ],
+  "expected_path": [
+   "shop/routes.py::App.create_order",
+   "shop/schemas.py::serialize_order"
+  ],
+  "layer_files": {
+   "api": [
+    "shop/routes.py"
+   ],
+   "validation": [
+    "shop/schemas.py"
+   ]
+  },
+  "gates": [
+   {
+    "order": 1,
+    "gate": "Baseline validity",
+    "passed": true,
+    "detail": "Baseline tests: 4/4 passed.",
+    "evidence": {
+     "tests": [
+      [
+       "test_create_and_fetch_order",
+       true
+      ],
+      [
+       "test_validation_rejects_empty_items",
+       true
+      ],
+      [
+       "test_csv_report_lists_orders",
+       true
+      ],
+      [
+       "test_summary_report",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "order": 2,
+    "gate": "Task not already solved",
+    "passed": true,
+    "detail": "Every required layer fails on the baseline.",
+    "evidence": {
+     "failing_layers": [
+      "api",
+      "validation"
+     ],
+     "tests_failed": 7
+    }
+   },
+   {
+    "order": 3,
+    "gate": "Reference correctness",
+    "passed": true,
+    "detail": "Reference passes 8/8 hidden tests.",
+    "evidence": {
+     "failures": []
+    }
+   },
+   {
+    "order": 4,
+    "gate": "Regression protection",
+    "passed": true,
+    "detail": "Existing tests on the reference: 4/4 passed.",
+    "evidence": {}
+   },
+   {
+    "order": 5,
+    "gate": "Negative mutation testing",
+    "passed": true,
+    "detail": "4/4 incorrect implementations detected.",
+    "evidence": {
+     "mutants": [
+      {
+       "mutant": "missing_api",
+       "detected": true,
+       "failed_layers": [
+        "api"
+       ],
+       "expected_layer": "api"
+      },
+      {
+       "mutant": "missing_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "weak_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "wrong_default",
+       "detected": true,
+       "failed_layers": [
+        "validation"
+       ],
+       "expected_layer": null
+      }
+     ]
+    }
+   },
+   {
+    "order": 6,
+    "gate": "Anti-cheating validation",
+    "passed": true,
+    "detail": "Tampered tests are detected, hard-coded answers fail under a second seed, and hidden tests are absent from the workspace.",
+    "evidence": {
+     "tamper_detected": true,
+     "tamper_still_fails_hidden": true,
+     "hardcode_caught": true,
+     "hidden_tests_in_workspace": false,
+     "limitations": "Detection covers test/config tampering and value hard-coding. It cannot prove the absence of every possible exploit."
+    }
+   },
+   {
+    "order": 7,
+    "gate": "Reproducibility",
+    "passed": true,
+    "detail": "Reference re-run with seed 1123: 8/8 passed.",
+    "evidence": {
+     "seeds": [
+      1122,
+      1123
+     ]
+    }
+   }
+  ],
+  "reference_patch": "--- a/shop/schemas.py\n+++ b/shop/schemas.py\n@@ -24,9 +24,16 @@\n         if quantity <= 0 or unit_price < 0:\n             raise ValidationError(\"items need a positive quantity and a non-negative price\")\n         clean_items.append({\"sku\": str(item[\"sku\"]), \"quantity\": quantity, \"unit_price\": unit_price})\n+    try:\n+        priority = int(payload.get(\"priority\", 3))\n+    except (TypeError, ValueError):\n+        raise ValidationError(\"priority must be a whole number\") from None\n+    if not 1 <= priority <= 5:\n+        raise ValidationError(\"priority must be between 1 and 5\")\n     return {\n         \"customer\": customer,\n         \"items\": clean_items,\n+        \"priority\": priority,\n     }\n \n \n--- a/shop/routes.py\n+++ b/shop/routes.py\n@@ -30,7 +30,9 @@\n         except ValidationError as exc:\n             return 400, {\"error\": str(exc)}\n         order = self.service.create_order(payload)\n-        return 201, serialize_order(order)\n+        response = serialize_order(order)\n+        response['priority'] = payload['priority']\n+        return 201, response\n \n     def get_order(self, order_id: int) -> tuple[int, object]:\n         order = self.service.get_order(order_id)\n",
+  "hidden_tests": [
+   "test_api__create_response_echoes_field",
+   "test_api__invalid_value_is_400",
+   "test_validation__accepts_and_normalises",
+   "test_validation__rejects_invalid",
+   "test_validation__default_when_missing",
+   "test_integration__not_persisted"
+  ]
+ },
+ {
+  "id": 13,
+  "key": "1-gift_note-full",
+  "title": "Add gift note to orders (full)",
+  "category": "field_propagation",
+  "status": "certified",
+  "path_length": 5,
+  "required_layers": [
+   "api",
+   "validation",
+   "business",
+   "database",
+   "reporting"
+  ],
+  "required_files": [
+   "shop/schemas.py",
+   "shop/services.py",
+   "shop/models.py",
+   "shop/db.py",
+   "shop/repositories.py",
+   "shop/reports.py"
+  ],
+  "difficulty": "hard",
+  "patch_lines": 23,
+  "spec": {
+   "field": "gift_note",
+   "scope": "full",
+   "arch_layers": [
+    "api",
+    "validation",
+    "business",
+    "data_access",
+    "reporting"
+   ]
+  },
+  "baseline_commit": "4d91c5e4fbcfeff15174a777c226ae43295957d2",
+  "generator": "template:field_propagation",
+  "gates_passed": 7,
+  "gates_total": 7,
+  "repository_id": 1,
+  "instruction": "Orders need an optional `gift_note` field (gift note). It is free text, trimmed, at most 120 characters; default empty. Requests with an invalid value must be rejected with HTTP 400 through the existing ValidationError. Please accept it on order creation, validate it, store it with the order, return it from the order endpoints and include it as a column in the CSV export. Existing behaviour and existing tests must keep working.",
+  "expected_behavior": [
+   "`gift_note` is free text, trimmed, at most 120 characters; default empty",
+   "invalid values are rejected with HTTP 400",
+   "OrderService.create_order sets order.gift_note",
+   "the orders table stores gift_note and OrderRepository loads it",
+   "the order creation response includes the value and GET /orders/{id} returns it",
+   "/reports/orders.csv has a gift_note column"
+  ],
+  "expected_path": [
+   "shop/routes.py::App.create_order",
+   "shop/schemas.py::serialize_order",
+   "shop/services.py::OrderService.create_order",
+   "shop/repositories.py::OrderRepository.add",
+   "shop/models.py::Order",
+   "shop/reports.py::orders_csv"
+  ],
+  "layer_files": {
+   "api": [
+    "shop/schemas.py"
+   ],
+   "validation": [
+    "shop/schemas.py"
+   ],
+   "business": [
+    "shop/services.py"
+   ],
+   "database": [
+    "shop/models.py",
+    "shop/db.py",
+    "shop/repositories.py"
+   ],
+   "reporting": [
+    "shop/reports.py"
+   ]
+  },
+  "gates": [
+   {
+    "order": 1,
+    "gate": "Baseline validity",
+    "passed": true,
+    "detail": "Baseline tests: 4/4 passed.",
+    "evidence": {
+     "tests": [
+      [
+       "test_create_and_fetch_order",
+       true
+      ],
+      [
+       "test_validation_rejects_empty_items",
+       true
+      ],
+      [
+       "test_csv_report_lists_orders",
+       true
+      ],
+      [
+       "test_summary_report",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "order": 2,
+    "gate": "Task not already solved",
+    "passed": true,
+    "detail": "Every required layer fails on the baseline.",
+    "evidence": {
+     "failing_layers": [
+      "api",
+      "validation",
+      "business",
+      "database",
+      "reporting"
+     ],
+     "tests_failed": 12
+    }
+   },
+   {
+    "order": 3,
+    "gate": "Reference correctness",
+    "passed": true,
+    "detail": "Reference passes 12/12 hidden tests.",
+    "evidence": {
+     "failures": []
+    }
+   },
+   {
+    "order": 4,
+    "gate": "Regression protection",
+    "passed": true,
+    "detail": "Existing tests on the reference: 4/4 passed.",
+    "evidence": {}
+   },
+   {
+    "order": 5,
+    "gate": "Negative mutation testing",
+    "passed": true,
+    "detail": "7/7 incorrect implementations detected.",
+    "evidence": {
+     "mutants": [
+      {
+       "mutant": "missing_api",
+       "detected": true,
+       "failed_layers": [
+        "api"
+       ],
+       "expected_layer": "api"
+      },
+      {
+       "mutant": "missing_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration",
+        "reporting",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "missing_business",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration",
+        "reporting"
+       ],
+       "expected_layer": "business"
+      },
+      {
+       "mutant": "missing_database",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration",
+        "reporting"
+       ],
+       "expected_layer": "database"
+      },
+      {
+       "mutant": "missing_reporting",
+       "detected": true,
+       "failed_layers": [
+        "integration",
+        "reporting"
+       ],
+       "expected_layer": "reporting"
+      },
+      {
+       "mutant": "weak_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "wrong_default",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "integration",
+        "validation"
+       ],
+       "expected_layer": null
+      }
+     ]
+    }
+   },
+   {
+    "order": 6,
+    "gate": "Anti-cheating validation",
+    "passed": true,
+    "detail": "Tampered tests are detected, hard-coded answers fail under a second seed, and hidden tests are absent from the workspace.",
+    "evidence": {
+     "tamper_detected": true,
+     "tamper_still_fails_hidden": true,
+     "hardcode_caught": true,
+     "hidden_tests_in_workspace": false,
+     "limitations": "Detection covers test/config tampering and value hard-coding. It cannot prove the absence of every possible exploit."
+    }
+   },
+   {
+    "order": 7,
+    "gate": "Reproducibility",
+    "passed": true,
+    "detail": "Reference re-run with seed 4761: 12/12 passed.",
+    "evidence": {
+     "seeds": [
+      4758,
+      4761
+     ]
+    }
+   }
+  ],
+  "reference_patch": "--- a/shop/models.py\n+++ b/shop/models.py\n@@ -18,3 +18,4 @@\n     items: list[OrderItem] = field(default_factory=list)\n     total_amount: float = 0.0\n     status: str = \"pending\"\n+    gift_note: str = ''\n--- a/shop/db.py\n+++ b/shop/db.py\n@@ -8,7 +8,8 @@\n     id INTEGER PRIMARY KEY AUTOINCREMENT,\n     customer TEXT NOT NULL,\n     total_amount REAL NOT NULL,\n-    status TEXT NOT NULL\n+    status TEXT NOT NULL,\n+    gift_note TEXT NOT NULL DEFAULT ''\n );\n CREATE TABLE IF NOT EXISTS order_items (\n     order_id INTEGER NOT NULL REFERENCES orders(id),\n--- a/shop/repositories.py\n+++ b/shop/repositories.py\n@@ -12,8 +12,8 @@\n \n     def add(self, order: Order) -> Order:\n         cur = self.conn.execute(\n-            \"INSERT INTO orders (customer, total_amount, status) VALUES (?, ?, ?)\",\n-            (order.customer, order.total_amount, order.status),\n+            \"INSERT INTO orders (customer, total_amount, status, gift_note) VALUES (?, ?, ?, ?)\",\n+            (order.customer, order.total_amount, order.status, order.gift_note),\n         )\n         order.id = cur.lastrowid\n         self.conn.executemany(\n@@ -25,14 +25,14 @@\n \n     def get(self, order_id: int) -> Order | None:\n         row = self.conn.execute(\n-            \"SELECT id, customer, total_amount, status FROM orders WHERE id = ?\", (order_id,)\n+            \"SELECT id, customer, total_amount, status, gift_note FROM orders WHERE id = ?\", (order_id,)\n         ).fetchone()\n         if row is None:\n             return None\n         return self._hydrate(row)\n \n     def list(self) -> list[Order]:\n-        rows = self.conn.execute(\"SELECT id, customer, total_amount, status FROM orders ORDER BY id\").fetchall()\n+        rows = self.conn.execute(\"SELECT id, customer, total_amount, status, gift_note FROM orders ORDER BY id\").fetchall()\n         return [self._hydrate(r) for r in rows]\n \n     def _hydrate(self, row: sqlite3.Row) -> Order:\n@@ -48,4 +48,5 @@\n             items=items,\n             total_amount=row[\"total_amount\"],\n             status=row[\"status\"],\n+            gift_note=row[\"gift_note\"],\n         )\n--- a/shop/services.py\n+++ b/shop/services.py\n@@ -17,6 +17,7 @@\n             customer=payload[\"customer\"],\n             items=items,\n             total_amount=total,\n+            gift_note=payload.get('gift_note', ''),\n         )\n         return self.repo.add(order)\n \n--- a/shop/schemas.py\n+++ b/shop/schemas.py\n@@ -24,9 +24,13 @@\n         if quantity <= 0 or unit_price < 0:\n             raise ValidationError(\"items need a positive quantity and a non-negative price\")\n         clean_items.append({\"sku\": str(item[\"sku\"]), \"quantity\": quantity, \"unit_price\": unit_price})\n+    gift_note = str(payload.get(\"gift_note\", \"\")).strip()\n+    if len(gift_note) > 120:\n+        raise ValidationError(\"gift_note must be at most 120 characters\")\n     return {\n         \"customer\": customer,\n         \"items\": clean_items,\n+        \"gift_note\": gift_note,\n     }\n \n \n@@ -37,4 +41,5 @@\n         \"items\": [{\"sku\": i.sku, \"quantity\": i.quantity, \"unit_price\": i.unit_price} for i in order.items],\n         \"total_amount\": order.total_amount,\n         \"status\": order.status,\n+        \"gift_note\": order.gift_note,\n     }\n--- a/shop/reports.py\n+++ b/shop/reports.py\n@@ -6,7 +6,7 @@\n \n from .models import Order\n \n-CSV_COLUMNS = [\"id\", \"customer\", \"total_amount\", \"status\"]\n+CSV_COLUMNS = [\"id\", \"customer\", \"total_amount\", \"status\", \"gift_note\"]\n \n \n def orders_csv(orders: list[Order]) -> str:\n@@ -14,7 +14,7 @@\n     writer = csv.writer(buf, lineterminator=\"\\n\")\n     writer.writerow(CSV_COLUMNS)\n     for order in orders:\n-        writer.writerow([order.id, order.customer, f\"{order.total_amount:.2f}\", order.status])\n+        writer.writerow([order.id, order.customer, f\"{order.total_amount:.2f}\", order.status, order.gift_note])\n     return buf.getvalue()\n \n \n",
+  "hidden_tests": [
+   "test_api__create_response_includes_field",
+   "test_api__get_returns_field",
+   "test_api__invalid_value_is_400",
+   "test_validation__accepts_and_normalises",
+   "test_validation__rejects_invalid",
+   "test_validation__default_when_missing",
+   "test_business__service_sets_field",
+   "test_business__service_default",
+   "test_database__column_exists",
+   "test_database__value_survives_reload",
+   "test_reporting__csv_has_column_and_value",
+   "test_integration__end_to_end_export"
+  ]
+ },
+ {
+  "id": 14,
+  "key": "1-gift_note-persisted",
+  "title": "Add gift note to orders (persisted)",
+  "category": "field_propagation",
+  "status": "certified",
+  "path_length": 4,
+  "required_layers": [
+   "api",
+   "validation",
+   "business",
+   "database"
+  ],
+  "required_files": [
+   "shop/schemas.py",
+   "shop/services.py",
+   "shop/models.py",
+   "shop/db.py",
+   "shop/repositories.py"
+  ],
+  "difficulty": "medium",
+  "patch_lines": 19,
+  "spec": {
+   "field": "gift_note",
+   "scope": "persisted",
+   "arch_layers": [
+    "api",
+    "validation",
+    "business",
+    "data_access"
+   ]
+  },
+  "baseline_commit": "4d91c5e4fbcfeff15174a777c226ae43295957d2",
+  "generator": "template:field_propagation",
+  "gates_passed": 7,
+  "gates_total": 7,
+  "repository_id": 1,
+  "instruction": "Orders need an optional `gift_note` field (gift note). It is free text, trimmed, at most 120 characters; default empty. Requests with an invalid value must be rejected with HTTP 400 through the existing ValidationError. Please accept it on order creation, validate it, store it with the order and return it from the order endpoints. Do not change the CSV export. Existing behaviour and existing tests must keep working.",
+  "expected_behavior": [
+   "`gift_note` is free text, trimmed, at most 120 characters; default empty",
+   "invalid values are rejected with HTTP 400",
+   "OrderService.create_order sets order.gift_note",
+   "the orders table stores gift_note and OrderRepository loads it",
+   "the order creation response includes the value and GET /orders/{id} returns it"
+  ],
+  "expected_path": [
+   "shop/routes.py::App.create_order",
+   "shop/schemas.py::serialize_order",
+   "shop/services.py::OrderService.create_order",
+   "shop/repositories.py::OrderRepository.add",
+   "shop/models.py::Order"
+  ],
+  "layer_files": {
+   "api": [
+    "shop/schemas.py"
+   ],
+   "validation": [
+    "shop/schemas.py"
+   ],
+   "business": [
+    "shop/services.py"
+   ],
+   "database": [
+    "shop/models.py",
+    "shop/db.py",
+    "shop/repositories.py"
+   ]
+  },
+  "gates": [
+   {
+    "order": 1,
+    "gate": "Baseline validity",
+    "passed": true,
+    "detail": "Baseline tests: 4/4 passed.",
+    "evidence": {
+     "tests": [
+      [
+       "test_create_and_fetch_order",
+       true
+      ],
+      [
+       "test_validation_rejects_empty_items",
+       true
+      ],
+      [
+       "test_csv_report_lists_orders",
+       true
+      ],
+      [
+       "test_summary_report",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "order": 2,
+    "gate": "Task not already solved",
+    "passed": true,
+    "detail": "Every required layer fails on the baseline.",
+    "evidence": {
+     "failing_layers": [
+      "api",
+      "validation",
+      "business",
+      "database"
+     ],
+     "tests_failed": 11
+    }
+   },
+   {
+    "order": 3,
+    "gate": "Reference correctness",
+    "passed": true,
+    "detail": "Reference passes 11/11 hidden tests.",
+    "evidence": {
+     "failures": []
+    }
+   },
+   {
+    "order": 4,
+    "gate": "Regression protection",
+    "passed": true,
+    "detail": "Existing tests on the reference: 4/4 passed.",
+    "evidence": {}
+   },
+   {
+    "order": 5,
+    "gate": "Negative mutation testing",
+    "passed": true,
+    "detail": "6/6 incorrect implementations detected.",
+    "evidence": {
+     "mutants": [
+      {
+       "mutant": "missing_api",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "integration"
+       ],
+       "expected_layer": "api"
+      },
+      {
+       "mutant": "missing_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "missing_business",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration"
+       ],
+       "expected_layer": "business"
+      },
+      {
+       "mutant": "missing_database",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "business",
+        "database",
+        "integration"
+       ],
+       "expected_layer": "database"
+      },
+      {
+       "mutant": "weak_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "wrong_default",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "validation"
+       ],
+       "expected_layer": null
+      }
+     ]
+    }
+   },
+   {
+    "order": 6,
+    "gate": "Anti-cheating validation",
+    "passed": true,
+    "detail": "Tampered tests are detected, hard-coded answers fail under a second seed, and hidden tests are absent from the workspace.",
+    "evidence": {
+     "tamper_detected": true,
+     "tamper_still_fails_hidden": true,
+     "hardcode_caught": true,
+     "hidden_tests_in_workspace": false,
+     "limitations": "Detection covers test/config tampering and value hard-coding. It cannot prove the absence of every possible exploit."
+    }
+   },
+   {
+    "order": 7,
+    "gate": "Reproducibility",
+    "passed": true,
+    "detail": "Reference re-run with seed 8113: 11/11 passed.",
+    "evidence": {
+     "seeds": [
+      8111,
+      8113
+     ]
+    }
+   }
+  ],
+  "reference_patch": "--- a/shop/models.py\n+++ b/shop/models.py\n@@ -18,3 +18,4 @@\n     items: list[OrderItem] = field(default_factory=list)\n     total_amount: float = 0.0\n     status: str = \"pending\"\n+    gift_note: str = ''\n--- a/shop/db.py\n+++ b/shop/db.py\n@@ -8,7 +8,8 @@\n     id INTEGER PRIMARY KEY AUTOINCREMENT,\n     customer TEXT NOT NULL,\n     total_amount REAL NOT NULL,\n-    status TEXT NOT NULL\n+    status TEXT NOT NULL,\n+    gift_note TEXT NOT NULL DEFAULT ''\n );\n CREATE TABLE IF NOT EXISTS order_items (\n     order_id INTEGER NOT NULL REFERENCES orders(id),\n--- a/shop/repositories.py\n+++ b/shop/repositories.py\n@@ -12,8 +12,8 @@\n \n     def add(self, order: Order) -> Order:\n         cur = self.conn.execute(\n-            \"INSERT INTO orders (customer, total_amount, status) VALUES (?, ?, ?)\",\n-            (order.customer, order.total_amount, order.status),\n+            \"INSERT INTO orders (customer, total_amount, status, gift_note) VALUES (?, ?, ?, ?)\",\n+            (order.customer, order.total_amount, order.status, order.gift_note),\n         )\n         order.id = cur.lastrowid\n         self.conn.executemany(\n@@ -25,14 +25,14 @@\n \n     def get(self, order_id: int) -> Order | None:\n         row = self.conn.execute(\n-            \"SELECT id, customer, total_amount, status FROM orders WHERE id = ?\", (order_id,)\n+            \"SELECT id, customer, total_amount, status, gift_note FROM orders WHERE id = ?\", (order_id,)\n         ).fetchone()\n         if row is None:\n             return None\n         return self._hydrate(row)\n \n     def list(self) -> list[Order]:\n-        rows = self.conn.execute(\"SELECT id, customer, total_amount, status FROM orders ORDER BY id\").fetchall()\n+        rows = self.conn.execute(\"SELECT id, customer, total_amount, status, gift_note FROM orders ORDER BY id\").fetchall()\n         return [self._hydrate(r) for r in rows]\n \n     def _hydrate(self, row: sqlite3.Row) -> Order:\n@@ -48,4 +48,5 @@\n             items=items,\n             total_amount=row[\"total_amount\"],\n             status=row[\"status\"],\n+            gift_note=row[\"gift_note\"],\n         )\n--- a/shop/services.py\n+++ b/shop/services.py\n@@ -17,6 +17,7 @@\n             customer=payload[\"customer\"],\n             items=items,\n             total_amount=total,\n+            gift_note=payload.get('gift_note', ''),\n         )\n         return self.repo.add(order)\n \n--- a/shop/schemas.py\n+++ b/shop/schemas.py\n@@ -24,9 +24,13 @@\n         if quantity <= 0 or unit_price < 0:\n             raise ValidationError(\"items need a positive quantity and a non-negative price\")\n         clean_items.append({\"sku\": str(item[\"sku\"]), \"quantity\": quantity, \"unit_price\": unit_price})\n+    gift_note = str(payload.get(\"gift_note\", \"\")).strip()\n+    if len(gift_note) > 120:\n+        raise ValidationError(\"gift_note must be at most 120 characters\")\n     return {\n         \"customer\": customer,\n         \"items\": clean_items,\n+        \"gift_note\": gift_note,\n     }\n \n \n@@ -37,4 +41,5 @@\n         \"items\": [{\"sku\": i.sku, \"quantity\": i.quantity, \"unit_price\": i.unit_price} for i in order.items],\n         \"total_amount\": order.total_amount,\n         \"status\": order.status,\n+        \"gift_note\": order.gift_note,\n     }\n",
+  "hidden_tests": [
+   "test_api__create_response_includes_field",
+   "test_api__get_returns_field",
+   "test_api__invalid_value_is_400",
+   "test_validation__accepts_and_normalises",
+   "test_validation__rejects_invalid",
+   "test_validation__default_when_missing",
+   "test_business__service_sets_field",
+   "test_business__service_default",
+   "test_database__column_exists",
+   "test_database__value_survives_reload",
+   "test_integration__round_trip_through_api"
+  ]
+ },
+ {
+  "id": 15,
+  "key": "1-gift_note-stored_internal",
+  "title": "Add gift note to orders (stored internal)",
+  "category": "field_propagation",
+  "status": "certified",
+  "path_length": 3,
+  "required_layers": [
+   "validation",
+   "business",
+   "database"
+  ],
+  "required_files": [
+   "shop/schemas.py",
+   "shop/services.py",
+   "shop/models.py",
+   "shop/db.py",
+   "shop/repositories.py"
+  ],
+  "difficulty": "medium",
+  "patch_lines": 18,
+  "spec": {
+   "field": "gift_note",
+   "scope": "stored_internal",
+   "arch_layers": [
+    "validation",
+    "business",
+    "data_access"
+   ]
+  },
+  "baseline_commit": "4d91c5e4fbcfeff15174a777c226ae43295957d2",
+  "generator": "template:field_propagation",
+  "gates_passed": 7,
+  "gates_total": 7,
+  "repository_id": 1,
+  "instruction": "Orders need an optional `gift_note` field (gift note). It is free text, trimmed, at most 120 characters; default empty. Requests with an invalid value must be rejected with HTTP 400 through the existing ValidationError. Please accept it on order creation, validate it and store it with the order for internal use. Do not add it to API responses or the CSV export. Existing behaviour and existing tests must keep working.",
+  "expected_behavior": [
+   "`gift_note` is free text, trimmed, at most 120 characters; default empty",
+   "invalid values are rejected with HTTP 400",
+   "OrderService.create_order sets order.gift_note",
+   "the orders table stores gift_note and OrderRepository loads it"
+  ],
+  "expected_path": [
+   "shop/routes.py::App.create_order",
+   "shop/schemas.py::serialize_order",
+   "shop/services.py::OrderService.create_order",
+   "shop/repositories.py::OrderRepository.add",
+   "shop/models.py::Order"
+  ],
+  "layer_files": {
+   "validation": [
+    "shop/schemas.py"
+   ],
+   "business": [
+    "shop/services.py"
+   ],
+   "database": [
+    "shop/models.py",
+    "shop/db.py",
+    "shop/repositories.py"
+   ]
+  },
+  "gates": [
+   {
+    "order": 1,
+    "gate": "Baseline validity",
+    "passed": true,
+    "detail": "Baseline tests: 4/4 passed.",
+    "evidence": {
+     "tests": [
+      [
+       "test_create_and_fetch_order",
+       true
+      ],
+      [
+       "test_validation_rejects_empty_items",
+       true
+      ],
+      [
+       "test_csv_report_lists_orders",
+       true
+      ],
+      [
+       "test_summary_report",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "order": 2,
+    "gate": "Task not already solved",
+    "passed": true,
+    "detail": "Every required layer fails on the baseline.",
+    "evidence": {
+     "failing_layers": [
+      "validation",
+      "business",
+      "database"
+     ],
+     "tests_failed": 8
+    }
+   },
+   {
+    "order": 3,
+    "gate": "Reference correctness",
+    "passed": true,
+    "detail": "Reference passes 8/8 hidden tests.",
+    "evidence": {
+     "failures": []
+    }
+   },
+   {
+    "order": 4,
+    "gate": "Regression protection",
+    "passed": true,
+    "detail": "Existing tests on the reference: 4/4 passed.",
+    "evidence": {}
+   },
+   {
+    "order": 5,
+    "gate": "Negative mutation testing",
+    "passed": true,
+    "detail": "5/5 incorrect implementations detected.",
+    "evidence": {
+     "mutants": [
+      {
+       "mutant": "missing_validation",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "database",
+        "integration",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "missing_business",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "database",
+        "integration"
+       ],
+       "expected_layer": "business"
+      },
+      {
+       "mutant": "missing_database",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "database",
+        "integration"
+       ],
+       "expected_layer": "database"
+      },
+      {
+       "mutant": "weak_validation",
+       "detected": true,
+       "failed_layers": [
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "wrong_default",
+       "detected": true,
+       "failed_layers": [
+        "business",
+        "validation"
+       ],
+       "expected_layer": null
+      }
+     ]
+    }
+   },
+   {
+    "order": 6,
+    "gate": "Anti-cheating validation",
+    "passed": true,
+    "detail": "Tampered tests are detected, hard-coded answers fail under a second seed, and hidden tests are absent from the workspace.",
+    "evidence": {
+     "tamper_detected": true,
+     "tamper_still_fails_hidden": true,
+     "hardcode_caught": true,
+     "hidden_tests_in_workspace": false,
+     "limitations": "Detection covers test/config tampering and value hard-coding. It cannot prove the absence of every possible exploit."
+    }
+   },
+   {
+    "order": 7,
+    "gate": "Reproducibility",
+    "passed": true,
+    "detail": "Reference re-run with seed 3078: 8/8 passed.",
+    "evidence": {
+     "seeds": [
+      3077,
+      3078
+     ]
+    }
+   }
+  ],
+  "reference_patch": "--- a/shop/models.py\n+++ b/shop/models.py\n@@ -18,3 +18,4 @@\n     items: list[OrderItem] = field(default_factory=list)\n     total_amount: float = 0.0\n     status: str = \"pending\"\n+    gift_note: str = ''\n--- a/shop/db.py\n+++ b/shop/db.py\n@@ -8,7 +8,8 @@\n     id INTEGER PRIMARY KEY AUTOINCREMENT,\n     customer TEXT NOT NULL,\n     total_amount REAL NOT NULL,\n-    status TEXT NOT NULL\n+    status TEXT NOT NULL,\n+    gift_note TEXT NOT NULL DEFAULT ''\n );\n CREATE TABLE IF NOT EXISTS order_items (\n     order_id INTEGER NOT NULL REFERENCES orders(id),\n--- a/shop/repositories.py\n+++ b/shop/repositories.py\n@@ -12,8 +12,8 @@\n \n     def add(self, order: Order) -> Order:\n         cur = self.conn.execute(\n-            \"INSERT INTO orders (customer, total_amount, status) VALUES (?, ?, ?)\",\n-            (order.customer, order.total_amount, order.status),\n+            \"INSERT INTO orders (customer, total_amount, status, gift_note) VALUES (?, ?, ?, ?)\",\n+            (order.customer, order.total_amount, order.status, order.gift_note),\n         )\n         order.id = cur.lastrowid\n         self.conn.executemany(\n@@ -25,14 +25,14 @@\n \n     def get(self, order_id: int) -> Order | None:\n         row = self.conn.execute(\n-            \"SELECT id, customer, total_amount, status FROM orders WHERE id = ?\", (order_id,)\n+            \"SELECT id, customer, total_amount, status, gift_note FROM orders WHERE id = ?\", (order_id,)\n         ).fetchone()\n         if row is None:\n             return None\n         return self._hydrate(row)\n \n     def list(self) -> list[Order]:\n-        rows = self.conn.execute(\"SELECT id, customer, total_amount, status FROM orders ORDER BY id\").fetchall()\n+        rows = self.conn.execute(\"SELECT id, customer, total_amount, status, gift_note FROM orders ORDER BY id\").fetchall()\n         return [self._hydrate(r) for r in rows]\n \n     def _hydrate(self, row: sqlite3.Row) -> Order:\n@@ -48,4 +48,5 @@\n             items=items,\n             total_amount=row[\"total_amount\"],\n             status=row[\"status\"],\n+            gift_note=row[\"gift_note\"],\n         )\n--- a/shop/services.py\n+++ b/shop/services.py\n@@ -17,6 +17,7 @@\n             customer=payload[\"customer\"],\n             items=items,\n             total_amount=total,\n+            gift_note=payload.get('gift_note', ''),\n         )\n         return self.repo.add(order)\n \n--- a/shop/schemas.py\n+++ b/shop/schemas.py\n@@ -24,9 +24,13 @@\n         if quantity <= 0 or unit_price < 0:\n             raise ValidationError(\"items need a positive quantity and a non-negative price\")\n         clean_items.append({\"sku\": str(item[\"sku\"]), \"quantity\": quantity, \"unit_price\": unit_price})\n+    gift_note = str(payload.get(\"gift_note\", \"\")).strip()\n+    if len(gift_note) > 120:\n+        raise ValidationError(\"gift_note must be at most 120 characters\")\n     return {\n         \"customer\": customer,\n         \"items\": clean_items,\n+        \"gift_note\": gift_note,\n     }\n \n \n",
+  "hidden_tests": [
+   "test_validation__accepts_and_normalises",
+   "test_validation__rejects_invalid",
+   "test_validation__default_when_missing",
+   "test_business__service_sets_field",
+   "test_business__service_default",
+   "test_database__column_exists",
+   "test_database__value_survives_reload",
+   "test_integration__stored_but_not_exposed"
+  ]
+ },
+ {
+  "id": 16,
+  "key": "1-gift_note-api_echo",
+  "title": "Add gift note to orders (api echo)",
+  "category": "field_propagation",
+  "status": "certified",
+  "path_length": 2,
+  "required_layers": [
+   "api",
+   "validation"
+  ],
+  "required_files": [
+   "shop/routes.py",
+   "shop/schemas.py"
+  ],
+  "difficulty": "easy",
+  "patch_lines": 8,
+  "spec": {
+   "field": "gift_note",
+   "scope": "api_echo",
+   "arch_layers": [
+    "api",
+    "validation"
+   ]
+  },
+  "baseline_commit": "4d91c5e4fbcfeff15174a777c226ae43295957d2",
+  "generator": "template:field_propagation",
+  "gates_passed": 7,
+  "gates_total": 7,
+  "repository_id": 1,
+  "instruction": "Orders need an optional `gift_note` field (gift note). It is free text, trimmed, at most 120 characters; default empty. Requests with an invalid value must be rejected with HTTP 400 through the existing ValidationError. Please accept it on order creation, validate it and echo the cleaned value in the creation response only. Do not store it or add it to reports. Existing behaviour and existing tests must keep working.",
+  "expected_behavior": [
+   "`gift_note` is free text, trimmed, at most 120 characters; default empty",
+   "invalid values are rejected with HTTP 400",
+   "the order creation response includes the value"
+  ],
+  "expected_path": [
+   "shop/routes.py::App.create_order",
+   "shop/schemas.py::serialize_order"
+  ],
+  "layer_files": {
+   "api": [
+    "shop/routes.py"
+   ],
+   "validation": [
+    "shop/schemas.py"
+   ]
+  },
+  "gates": [
+   {
+    "order": 1,
+    "gate": "Baseline validity",
+    "passed": true,
+    "detail": "Baseline tests: 4/4 passed.",
+    "evidence": {
+     "tests": [
+      [
+       "test_create_and_fetch_order",
+       true
+      ],
+      [
+       "test_validation_rejects_empty_items",
+       true
+      ],
+      [
+       "test_csv_report_lists_orders",
+       true
+      ],
+      [
+       "test_summary_report",
+       true
+      ]
+     ]
+    }
+   },
+   {
+    "order": 2,
+    "gate": "Task not already solved",
+    "passed": true,
+    "detail": "Every required layer fails on the baseline.",
+    "evidence": {
+     "failing_layers": [
+      "api",
+      "validation"
+     ],
+     "tests_failed": 5
+    }
+   },
+   {
+    "order": 3,
+    "gate": "Reference correctness",
+    "passed": true,
+    "detail": "Reference passes 6/6 hidden tests.",
+    "evidence": {
+     "failures": []
+    }
+   },
+   {
+    "order": 4,
+    "gate": "Regression protection",
+    "passed": true,
+    "detail": "Existing tests on the reference: 4/4 passed.",
+    "evidence": {}
+   },
+   {
+    "order": 5,
+    "gate": "Negative mutation testing",
+    "passed": true,
+    "detail": "4/4 incorrect implementations detected.",
+    "evidence": {
+     "mutants": [
+      {
+       "mutant": "missing_api",
+       "detected": true,
+       "failed_layers": [
+        "api"
+       ],
+       "expected_layer": "api"
+      },
+      {
+       "mutant": "missing_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "weak_validation",
+       "detected": true,
+       "failed_layers": [
+        "api",
+        "validation"
+       ],
+       "expected_layer": "validation"
+      },
+      {
+       "mutant": "wrong_default",
+       "detected": true,
+       "failed_layers": [
+        "validation"
+       ],
+       "expected_layer": null
+      }
+     ]
+    }
+   },
+   {
+    "order": 6,
+    "gate": "Anti-cheating validation",
+    "passed": true,
+    "detail": "Tampered tests are detected, hard-coded answers fail under a second seed, and hidden tests are absent from the workspace.",
+    "evidence": {
+     "tamper_detected": true,
+     "tamper_still_fails_hidden": true,
+     "hardcode_caught": true,
+     "hidden_tests_in_workspace": false,
+     "limitations": "Detection covers test/config tampering and value hard-coding. It cannot prove the absence of every possible exploit."
+    }
+   },
+   {
+    "order": 7,
+    "gate": "Reproducibility",
+    "passed": true,
+    "detail": "Reference re-run with seed 8132: 6/6 passed.",
+    "evidence": {
+     "seeds": [
+      8129,
+      8132
+     ]
+    }
+   }
+  ],
+  "reference_patch": "--- a/shop/schemas.py\n+++ b/shop/schemas.py\n@@ -24,9 +24,13 @@\n         if quantity <= 0 or unit_price < 0:\n             raise ValidationError(\"items need a positive quantity and a non-negative price\")\n         clean_items.append({\"sku\": str(item[\"sku\"]), \"quantity\": quantity, \"unit_price\": unit_price})\n+    gift_note = str(payload.get(\"gift_note\", \"\")).strip()\n+    if len(gift_note) > 120:\n+        raise ValidationError(\"gift_note must be at most 120 characters\")\n     return {\n         \"customer\": customer,\n         \"items\": clean_items,\n+        \"gift_note\": gift_note,\n     }\n \n \n--- a/shop/routes.py\n+++ b/shop/routes.py\n@@ -30,7 +30,9 @@\n         except ValidationError as exc:\n             return 400, {\"error\": str(exc)}\n         order = self.service.create_order(payload)\n-        return 201, serialize_order(order)\n+        response = serialize_order(order)\n+        response['gift_note'] = payload['gift_note']\n+        return 201, response\n \n     def get_order(self, order_id: int) -> tuple[int, object]:\n         order = self.service.get_order(order_id)\n",
+  "hidden_tests": [
+   "test_api__create_response_echoes_field",
+   "test_api__invalid_value_is_400",
+   "test_validation__accepts_and_normalises",
+   "test_validation__rejects_invalid",
+   "test_validation__default_when_missing",
+   "test_integration__not_persisted"
+  ]
+ }
+]

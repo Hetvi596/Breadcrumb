@@ -1,0 +1,10 @@
+[tool.ruff]
+line-length = 200
+extend-exclude = ["alembic"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E501", "E741", "B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

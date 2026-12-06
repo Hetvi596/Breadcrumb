@@ -1,0 +1,32 @@
+--- a/shop/schemas.py
++++ b/shop/schemas.py
+@@ -24,9 +24,16 @@
+         if quantity <= 0 or unit_price < 0:
+             raise ValidationError("items need a positive quantity and a non-negative price")
+         clean_items.append({"sku": str(item["sku"]), "quantity": quantity, "unit_price": unit_price})
++    try:
++        priority = int(payload.get("priority", 3))
++    except (TypeError, ValueError):
++        raise ValidationError("priority must be a whole number") from None
++    if not 1 <= priority <= 5:
++        raise ValidationError("priority must be between 1 and 5")
+     return {
+         "customer": customer,
+         "items": clean_items,
++        "priority": priority,
+     }
+ 
+ 
+--- a/shop/routes.py
++++ b/shop/routes.py
+@@ -30,7 +30,9 @@
+         except ValidationError as exc:
+             return 400, {"error": str(exc)}
+         order = self.service.create_order(payload)
+-        return 201, serialize_order(order)
++        response = serialize_order(order)
++        response['priority'] = payload['priority']
++        return 201, response
+ 
+     def get_order(self, order_id: int) -> tuple[int, object]:
+         order = self.service.get_order(order_id)

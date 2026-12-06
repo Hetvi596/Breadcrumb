@@ -1,0 +1,26 @@
+services:
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file: [backend/.env]
+    environment:
+      BREADCRUMB_DATA_DIR: /app/data
+      BREADCRUMB_CORS_ORIGINS: http://localhost:3000
+    ports: ["8000:8000"]
+    volumes: ["breadcrumb-data:/app/data"]
+    # The API never receives the Docker socket. Inside this container it uses the process sandbox,
+    # which only executes the bundled, trusted demo repository (see SECURITY.md).
+    read_only: false
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 2g
+    pids_limit: 512
+  web:
+    build:
+      context: frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+        NEXT_PUBLIC_API_TOKEN: ${BREADCRUMB_API_TOKEN:-dev-local-token}
+    ports: ["3000:3000"]
+    depends_on: [api]
+volumes:
+  breadcrumb-data:

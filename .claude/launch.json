@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "breadcrumb-web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--dir", "frontend", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "breadcrumb-web-prod",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--dir", "frontend", "start"],
+      "port": 3000
+    }
+  ]
+}

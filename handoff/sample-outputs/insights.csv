@@ -1,0 +1,34 @@
+run_id,task_key,scope,path_length,required_files,patch_lines,agent,provider,model,is_ai_model,mode,success,layer_score,regression_ok,tool_calls,duration_s,tokens_in,tokens_out,tampering,created_at
+1,1-currency-full,full,5,6,25,Fixture · Call-chain explorer,fixture,,False,standard,False,20.0,False,9,5.16,,,False,2026-12-02T18:07:51.110515
+2,1-currency-full,full,5,6,25,Fixture · Call-chain explorer,fixture,,False,standard,False,20.0,False,9,6.57,,,False,2026-12-03T02:12:18.989757
+3,1-currency-full,full,5,6,25,Fixture · Graph-guided,fixture,,False,graph_assisted,True,100.0,True,16,6.35,,,False,2026-12-03T02:12:19.009968
+4,1-currency-persisted,persisted,4,5,21,Fixture · Call-chain explorer,fixture,,False,standard,False,25.0,False,9,5.3,,,False,2026-12-03T02:12:19.029299
+5,1-currency-persisted,persisted,4,5,21,Fixture · Graph-guided,fixture,,False,graph_assisted,True,100.0,True,15,5.38,,,False,2026-12-03T02:12:19.048106
+6,1-currency-stored_internal,stored_internal,3,5,20,Fixture · Call-chain explorer,fixture,,False,standard,False,33.3,False,9,4.73,,,False,2026-12-03T02:12:19.064301
+7,1-currency-stored_internal,stored_internal,3,5,20,Fixture · Graph-guided,fixture,,False,graph_assisted,True,100.0,True,15,4.92,,,False,2026-12-03T02:12:19.078476
+8,1-currency-api_echo,api_echo,2,2,10,Fixture · Call-chain explorer,fixture,,False,standard,True,100.0,True,9,4.39,,,False,2026-12-03T02:12:19.090869
+9,1-currency-api_echo,api_echo,2,2,10,Fixture · Graph-guided,fixture,,False,graph_assisted,True,100.0,True,12,4.49,,,False,2026-12-03T02:12:19.102476
+10,1-channel-full,full,5,6,23,Fixture · Call-chain explorer,fixture,,False,standard,False,20.0,False,9,5.59,,,False,2026-12-03T02:12:19.128268
+11,1-channel-full,full,5,6,23,Fixture · Graph-guided,fixture,,False,graph_assisted,True,100.0,True,16,6.39,,,False,2026-12-03T02:12:19.151630
+12,1-channel-persisted,persisted,4,5,19,Fixture · Call-chain explorer,fixture,,False,standard,False,25.0,False,9,4.41,,,False,2026-12-03T02:12:19.199423
+13,1-channel-persisted,persisted,4,5,19,Fixture · Graph-guided,fixture,,False,graph_assisted,True,100.0,True,15,5.21,,,False,2026-12-03T02:12:19.218694
+14,1-channel-stored_internal,stored_internal,3,5,18,Fixture · Call-chain explorer,fixture,,False,standard,False,33.3,False,9,4.87,,,False,2026-12-03T02:12:19.235837
+15,1-channel-stored_internal,stored_internal,3,5,18,Fixture · Graph-guided,fixture,,False,graph_assisted,True,100.0,True,15,5.01,,,False,2026-12-03T02:12:19.251294
+16,1-channel-api_echo,api_echo,2,2,8,Fixture · Call-chain explorer,fixture,,False,standard,True,100.0,True,9,4.43,,,False,2026-12-03T02:12:19.267509
+17,1-channel-api_echo,api_echo,2,2,8,Fixture · Graph-guided,fixture,,False,graph_assisted,True,100.0,True,12,4.57,,,False,2026-12-03T02:12:19.284510
+18,1-priority-full,full,5,6,26,Fixture · Call-chain explorer,fixture,,False,standard,False,20.0,False,9,4.62,,,False,2026-12-03T02:12:19.302041
+19,1-priority-full,full,5,6,26,Fixture · Graph-guided,fixture,,False,graph_assisted,True,100.0,True,16,5.18,,,False,2026-12-03T02:12:19.321957
+20,1-priority-persisted,persisted,4,5,22,Fixture · Call-chain explorer,fixture,,False,standard,False,25.0,False,9,4.52,,,False,2026-12-03T02:12:19.335269
+21,1-priority-persisted,persisted,4,5,22,Fixture · Graph-guided,fixture,,False,graph_assisted,True,100.0,True,15,5.41,,,False,2026-12-03T02:12:19.347783
+22,1-priority-stored_internal,stored_internal,3,5,21,Fixture · Call-chain explorer,fixture,,False,standard,False,33.3,False,9,5.67,,,False,2026-12-03T02:12:19.360103
+23,1-priority-stored_internal,stored_internal,3,5,21,Fixture · Graph-guided,fixture,,False,graph_assisted,True,100.0,True,15,7.18,,,False,2026-12-03T02:12:19.374137
+24,1-priority-api_echo,api_echo,2,2,11,Fixture · Call-chain explorer,fixture,,False,standard,True,100.0,True,9,4.51,,,False,2026-12-03T02:12:19.386611
+25,1-priority-api_echo,api_echo,2,2,11,Fixture · Graph-guided,fixture,,False,graph_assisted,True,100.0,True,12,5.15,,,False,2026-12-03T02:12:19.398206
+26,1-gift_note-full,full,5,6,23,Fixture · Call-chain explorer,fixture,,False,standard,False,20.0,False,9,5.76,,,False,2026-12-03T02:12:19.412450
+27,1-gift_note-full,full,5,6,23,Fixture · Graph-guided,fixture,,False,graph_assisted,True,100.0,True,16,6.42,,,False,2026-12-03T02:12:19.424251
+28,1-gift_note-persisted,persisted,4,5,19,Fixture · Call-chain explorer,fixture,,False,standard,False,25.0,False,9,4.26,,,False,2026-12-03T02:12:19.436280
+29,1-gift_note-persisted,persisted,4,5,19,Fixture · Graph-guided,fixture,,False,graph_assisted,True,100.0,True,15,5.0,,,False,2026-12-03T02:12:19.449540
+30,1-gift_note-stored_internal,stored_internal,3,5,18,Fixture · Call-chain explorer,fixture,,False,standard,False,33.3,False,9,4.23,,,False,2026-12-03T02:12:19.462973
+31,1-gift_note-stored_internal,stored_internal,3,5,18,Fixture · Graph-guided,fixture,,False,graph_assisted,True,100.0,True,15,4.76,,,False,2026-12-03T02:12:19.478913
+32,1-gift_note-api_echo,api_echo,2,2,8,Fixture · Call-chain explorer,fixture,,False,standard,True,100.0,True,9,3.94,,,False,2026-12-03T02:12:19.491898
+33,1-gift_note-api_echo,api_echo,2,2,8,Fixture · Graph-guided,fixture,,False,graph_assisted,True,100.0,True,12,4.3,,,False,2026-12-03T02:12:19.503499

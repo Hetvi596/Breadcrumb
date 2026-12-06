@@ -1,0 +1,29 @@
+--- a/shop/schemas.py
++++ b/shop/schemas.py
+@@ -24,9 +24,13 @@
+         if quantity <= 0 or unit_price < 0:
+             raise ValidationError("items need a positive quantity and a non-negative price")
+         clean_items.append({"sku": str(item["sku"]), "quantity": quantity, "unit_price": unit_price})
++    gift_note = str(payload.get("gift_note", "")).strip()
++    if len(gift_note) > 120:
++        raise ValidationError("gift_note must be at most 120 characters")
+     return {
+         "customer": customer,
+         "items": clean_items,
++        "gift_note": gift_note,
+     }
+ 
+ 
+--- a/shop/routes.py
++++ b/shop/routes.py
+@@ -30,7 +30,9 @@
+         except ValidationError as exc:
+             return 400, {"error": str(exc)}
+         order = self.service.create_order(payload)
+-        return 201, serialize_order(order)
++        response = serialize_order(order)
++        response['gift_note'] = payload['gift_note']
++        return 201, response
+ 
+     def get_order(self, order_id: int) -> tuple[int, object]:
+         order = self.service.get_order(order_id)
